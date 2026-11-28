@@ -1,0 +1,28 @@
+name: GAIA NEXUS backlog contracts
+on:
+  push:
+    paths:
+      - "gaia-nexus-execution/**"
+      - "AGENTS.md"
+      - ".github/workflows/validate-backlog.yml"
+  pull_request:
+    paths:
+      - "gaia-nexus-execution/**"
+      - "AGENTS.md"
+      - ".github/workflows/validate-backlog.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backlog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate task graph and CSV projection
+        run: python3 gaia-nexus-execution/tools/validate_backlog.py
+      - name: Run backlog contract tests
+        run: python3 -m unittest discover -s gaia-nexus-execution/tests -v
