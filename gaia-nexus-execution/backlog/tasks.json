@@ -23,7 +23,7 @@
       "phase": "Foundation",
       "title": "Commit constitution, AGENTS.md and contribution rules",
       "acceptance_criteria": "Every agent can find scope, permissions, and workflow rules at repo root.",
-      "status": "READY",
+      "status": "PROPOSED",
       "dependencies": ["GOV-001"],
       "human_approval_required": false
     },
@@ -33,7 +33,7 @@
       "phase": "Foundation",
       "title": "Create machine-readable task ledger schema",
       "acceptance_criteria": "Schema validates task ID, dependency, status, owner, acceptance, and evidence fields.",
-      "status": "READY",
+      "status": "PROPOSED",
       "dependencies": ["GOV-001"],
       "human_approval_required": false
     },
