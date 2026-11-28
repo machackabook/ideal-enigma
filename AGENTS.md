@@ -1,6 +1,6 @@
 # Repository agent instructions
 
-These instructions apply to every directory in this repository. More specific `AGENTS.md` files may narrow scope but may not weaken these rules.
+These instructions apply to every directory in this repository. More specific `AGENTS.md` files may narrow scope but may not weaken these rules. Read `CONSTITUTION.md` and `CONTRIBUTING.md` before starting project work.
 
 ## Change protocol
 - Inspect the current branch, working tree, relevant files, tests, and open task state before editing.
