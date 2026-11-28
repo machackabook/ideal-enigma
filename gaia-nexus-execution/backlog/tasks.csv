@@ -1,0 +1,9 @@
+id,workstream,phase,title,status,dependencies,owner,human_approval_required,acceptance_criteria,evidence
+GOV-001,GOV,Foundation,Create canonical repository structure and protected main,READY,, ,false,"Branch protection requires PR + passing checks; README and constitution present.",
+GOV-002,GOV,Foundation,"Commit constitution, AGENTS.md and contribution rules",PROPOSED,GOV-001,,false,"Every agent can find scope, permissions, and workflow rules at repo root.",
+GOV-003,GOV,Foundation,Create machine-readable task ledger schema,PROPOSED,GOV-001,,false,"Schema validates task ID, dependency, status, owner, acceptance, and evidence fields.",
+WLD-001,WLD,Core,Specify world coordinate reference and units,PROPOSED,GOV-003,,false,"Coordinate conventions, bounds, precision and transforms are tested.",
+WLD-002,WLD,Core,Specify chunk addressing and chunk lifecycle,PROPOSED,WLD-001,,false,"Chunk IDs are deterministic and versioned.",
+REN-001,REN,Core,Choose renderer and record ADR,PROPOSED,WLD-001,,false,"Choice matches browser targets, licensing and team skills.",
+DAT-001,DAT,Core,Define persistence API and repository boundary,PROPOSED,WLD-001,,false,"World engine does not depend on a specific storage vendor.",
+SEC-001,SEC,Cross-cutting,Create system-wide threat model,PROPOSED,GOV-002,,true,"Assets, trust boundaries, attackers and mitigations are documented.",
