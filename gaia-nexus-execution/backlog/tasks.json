@@ -4,7 +4,18 @@
   "generated_on": "2026-11-27",
   "host_repo": "machackabook/ideal-enigma",
   "source_of_truth": "GitHub issues + this ledger; PDF is snapshot only",
-  "statuses": ["PROPOSED", "READY", "CLAIMED", "IN_PROGRESS", "REVIEW", "VERIFIED", "DONE", "BLOCKED", "REJECTED", "REVERTED"],
+  "statuses": [
+    "PROPOSED",
+    "READY",
+    "CLAIMED",
+    "IN_PROGRESS",
+    "REVIEW",
+    "VERIFIED",
+    "DONE",
+    "BLOCKED",
+    "REJECTED",
+    "REVERTED"
+  ],
   "completion_rule": "DONE requires merged PR, passing required checks, independent review, and linked evidence.",
   "tasks": [
     {
@@ -22,9 +33,11 @@
       "workstream": "GOV",
       "phase": "Foundation",
       "title": "Commit constitution, AGENTS.md and contribution rules",
-      "acceptance_criteria": "Every agent can find scope, permissions, and workflow rules at repo root.",
-      "status": "READY",
-      "dependencies": ["GOV-001"],
+      "acceptance_criteria": "Repository-root AGENTS.md, CONSTITUTION.md, and CONTRIBUTING.md define scope, permissions, project invariants, and review workflow.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "GOV-001"
+      ],
       "human_approval_required": false
     },
     {
@@ -33,8 +46,10 @@
       "phase": "Foundation",
       "title": "Create machine-readable task ledger schema",
       "acceptance_criteria": "Schema validates task ID, dependency, status, owner, acceptance, and evidence fields.",
-      "status": "READY",
-      "dependencies": ["GOV-001"],
+      "status": "PROPOSED",
+      "dependencies": [
+        "GOV-001"
+      ],
       "human_approval_required": false
     },
     {
@@ -44,7 +59,9 @@
       "title": "Specify world coordinate reference and units",
       "acceptance_criteria": "Coordinate conventions, bounds, precision and transforms are tested.",
       "status": "PROPOSED",
-      "dependencies": ["GOV-003"],
+      "dependencies": [
+        "GOV-003"
+      ],
       "human_approval_required": false
     },
     {
@@ -54,7 +71,9 @@
       "title": "Specify chunk addressing and chunk lifecycle",
       "acceptance_criteria": "Chunk IDs are deterministic and versioned.",
       "status": "PROPOSED",
-      "dependencies": ["WLD-001"],
+      "dependencies": [
+        "WLD-001"
+      ],
       "human_approval_required": false
     },
     {
@@ -64,7 +83,9 @@
       "title": "Choose renderer and record ADR",
       "acceptance_criteria": "Choice matches browser targets, licensing and team skills.",
       "status": "PROPOSED",
-      "dependencies": ["WLD-001"],
+      "dependencies": [
+        "WLD-001"
+      ],
       "human_approval_required": false
     },
     {
@@ -74,7 +95,9 @@
       "title": "Define persistence API and repository boundary",
       "acceptance_criteria": "World engine does not depend on a specific storage vendor.",
       "status": "PROPOSED",
-      "dependencies": ["WLD-001"],
+      "dependencies": [
+        "WLD-001"
+      ],
       "human_approval_required": false
     },
     {
@@ -84,8 +107,302 @@
       "title": "Create system-wide threat model",
       "acceptance_criteria": "Assets, trust boundaries, attackers and mitigations are documented.",
       "status": "PROPOSED",
-      "dependencies": ["GOV-002"],
+      "dependencies": [
+        "GOV-002"
+      ],
       "human_approval_required": true
+    },
+    {
+      "id": "GOV-004",
+      "workstream": "GOV",
+      "phase": "Foundation",
+      "title": "Record architecture decision and change-control process",
+      "acceptance_criteria": "Document ADR format, decision owner, review triggers, and reversal procedure.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "GOV-003"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "UX-001",
+      "workstream": "UX",
+      "phase": "Core",
+      "title": "Define accessible first-session and world-editing journeys",
+      "acceptance_criteria": "Publish keyboard-first flows, focus order, empty/error states, reduced-motion behavior, and mobile acceptance checks.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "GOV-002"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "WLD-003",
+      "workstream": "WLD",
+      "phase": "Core",
+      "title": "Define canonical world, region, chunk, entity, and overlay schemas",
+      "acceptance_criteria": "Versioned schemas define ownership, bounds, units, identifiers, validation, and compatibility rules.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "WLD-001"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "WLD-004",
+      "workstream": "WLD",
+      "phase": "Core",
+      "title": "Implement deterministic chunk addressing and boundary tests",
+      "acceptance_criteria": "Same world coordinates always resolve to the same versioned chunk ID; edge and negative-coordinate cases are tested.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "WLD-002",
+        "WLD-003"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "GEN-001",
+      "workstream": "GEN",
+      "phase": "Core",
+      "title": "Build deterministic seeded procedural world fixtures",
+      "acceptance_criteria": "A fixed seed and version produce byte-stable synthetic fixtures with no network or real-world location dependency.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "WLD-003"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "REN-002",
+      "workstream": "REN",
+      "phase": "Core",
+      "title": "Build the browser renderer for synthetic world fixtures",
+      "acceptance_criteria": "Render and unload bounded chunks; preserve accessibility fallbacks and reduced-motion behavior.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "REN-001",
+        "WLD-003"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "DAT-002",
+      "workstream": "DAT",
+      "phase": "Core",
+      "title": "Implement storage-agnostic world persistence contract",
+      "acceptance_criteria": "Create, save, reload, and validate a synthetic world through an interface independent of storage vendor.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "DAT-001",
+        "WLD-003"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "IDN-001",
+      "workstream": "IDN",
+      "phase": "Platform",
+      "title": "Define account identity and consent boundary",
+      "acceptance_criteria": "Document pseudonymous identity, session expiry, export/delete, and purpose-bound permissions; no production account provider enabled.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "SEC-001",
+        "GOV-002"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "MUL-001",
+      "workstream": "MUL",
+      "phase": "Platform",
+      "title": "Define bounded multiplayer room and presence model",
+      "acceptance_criteria": "Rooms have explicit membership, expiry, quotas, and owner controls; no public discovery by default.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "IDN-001",
+        "WLD-003"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "RTC-001",
+      "workstream": "RTC",
+      "phase": "Platform",
+      "title": "Specify opt-in WebRTC signaling and TURN boundary",
+      "acceptance_criteria": "Signaling contract documents authentication, consent, rate limits, TURN requirements, and no media capture before explicit action.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "MUL-001"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "CRE-001",
+      "workstream": "CRE",
+      "phase": "Platform",
+      "title": "Implement creator edits with reversible version history",
+      "acceptance_criteria": "A synthetic world can be edited, previewed, saved, diffed, and reverted without executing imported content.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "WLD-003",
+        "UX-001",
+        "DAT-002"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "NOD-001",
+      "workstream": "NOD",
+      "phase": "Advanced",
+      "title": "Prototype isolated opt-in node workload contract",
+      "acceptance_criteria": "Workloads run only in a disposable sandbox with CPU, memory, network, time, and operator-visible quotas; disabled by default.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "SEC-001",
+        "OPS-001"
+      ],
+      "human_approval_required": true
+    },
+    {
+      "id": "SEC-002",
+      "workstream": "SEC",
+      "phase": "Cross-cutting",
+      "title": "Specify untrusted-content and agent-tool threat controls",
+      "acceptance_criteria": "Define sanitization, capability scoping, prompt-injection handling, audit events, and human approval boundaries.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "SEC-001",
+        "GOV-002"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "SEC-003",
+      "workstream": "SEC",
+      "phase": "Cross-cutting",
+      "title": "Add content validation and safe rendering tests",
+      "acceptance_criteria": "Imported text and world metadata render as data; script injection and unsafe URL cases are rejected or inert.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "SEC-002"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "SEC-004",
+      "workstream": "SEC",
+      "phase": "Cross-cutting",
+      "title": "Define API quotas and abuse response",
+      "acceptance_criteria": "Per-route limits, bounded payloads, retry policy, audit events, and safe degradation are documented and tested.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "SEC-002",
+        "OPS-001"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "PQC-001",
+      "workstream": "PQC",
+      "phase": "Advanced",
+      "title": "Record cryptographic agility and standards adoption plan",
+      "acceptance_criteria": "Use maintained implementations of standardized algorithms; no custom cryptography or unreviewed post-quantum implementation.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "SEC-001"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "OPS-001",
+      "workstream": "OPS",
+      "phase": "Delivery",
+      "title": "Define service health, structured logs, and operational limits",
+      "acceptance_criteria": "Health signals contain no secrets or personal content; retention, redaction, and resource ceilings are documented.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "GOV-004"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "REC-001",
+      "workstream": "REC",
+      "phase": "Delivery",
+      "title": "Implement verified backup and restore for synthetic worlds",
+      "acceptance_criteria": "Restore is tested against checksums and schema versions; originals are retained and destructive cleanup is excluded.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "DAT-002",
+        "OPS-001"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "PUB-001",
+      "workstream": "PUB",
+      "phase": "Delivery",
+      "title": "Publish a clearly labeled synthetic public preview",
+      "acceptance_criteria": "Preview uses synthetic data, least-privilege read-only access, documented limitations, and no private memory or user tracking.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "REN-002",
+        "SEC-003",
+        "LIC-001"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "LIC-001",
+      "workstream": "LIC",
+      "phase": "Foundation",
+      "title": "Create asset and dependency license register",
+      "acceptance_criteria": "Every shipped asset and dependency has source, version, license, attribution, and review status.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "GOV-002"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "ECO-001",
+      "workstream": "ECO",
+      "phase": "Deferred",
+      "title": "Prepare optional economy requirements without enabling transactions",
+      "acceptance_criteria": "Document legal, safety, fraud, tax, and platform review gates; payments, trading, transfers, and production accounts remain disabled.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "IDN-001",
+        "SEC-001",
+        "LIC-001"
+      ],
+      "human_approval_required": true
+    },
+    {
+      "id": "QA-001",
+      "workstream": "QA",
+      "phase": "Delivery",
+      "title": "Define CI quality gates and reproducible evidence bundle",
+      "acceptance_criteria": "Clean-checkout tests cover schema, deterministic fixtures, security contracts, build artifacts, and provenance.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "GOV-003"
+      ],
+      "human_approval_required": false
+    },
+    {
+      "id": "REL-001",
+      "workstream": "REL",
+      "phase": "Delivery",
+      "title": "Define signed release, rollback, and support procedure",
+      "acceptance_criteria": "Release notes, immutable version identifiers, rollback rehearsal, and independent approval are recorded before release.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "QA-001",
+        "REC-001"
+      ],
+      "human_approval_required": false
     }
   ]
 }

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/machackabook/ideal-enigma/blob/main/gaia-nexus-execution/schemas/tasks.schema.json",
+  "title": "GAIA NEXUS execution backlog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project", "version", "generated_on", "host_repo", "source_of_truth", "statuses", "completion_rule", "tasks"],
+  "properties": {
+    "project": {"const": "GAIA / NEXUS"},
+    "version": {"type": "string", "minLength": 1},
+    "generated_on": {"type": "string", "format": "date"},
+    "host_repo": {"const": "machackabook/ideal-enigma"},
+    "source_of_truth": {"type": "string", "minLength": 1},
+    "statuses": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["PROPOSED", "READY", "CLAIMED", "IN_PROGRESS", "REVIEW", "VERIFIED", "DONE", "BLOCKED", "REJECTED", "REVERTED"]}
+    },
+    "completion_rule": {"type": "string", "minLength": 1},
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "workstream", "phase", "title", "acceptance_criteria", "status", "dependencies", "human_approval_required"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Z]{2,5}-[0-9]{3}$"},
+          "workstream": {"type": "string", "pattern": "^[A-Z]{2,5}$"},
+          "phase": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 5},
+          "acceptance_criteria": {"type": "string", "minLength": 10},
+          "status": {"enum": ["PROPOSED", "READY", "CLAIMED", "IN_PROGRESS", "REVIEW", "VERIFIED", "DONE", "BLOCKED", "REJECTED", "REVERTED"]},
+          "dependencies": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z]{2,5}-[0-9]{3}$"}},
+          "human_approval_required": {"type": "boolean"},
+          "owner": {"type": ["string", "null"]},
+          "evidence": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "issue": {"type": "string", "format": "uri"},
+          "pull_request": {"type": "string", "format": "uri"}
+        }
+      }
+    }
+  }
+}
