@@ -208,3 +208,23 @@ python3 -m unittest discover -s gaia-nexus-execution/tests -v
 ```
 
 Copyright: The Architect / Nexus / Cryptic News LLC / Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia / ID: 137451921129154222|040592|433855274.
+
+
+## GAIA Living World and mining integration contracts
+
+The larger persistent-world proposal is documented separately from the implemented UNIOMNI Stage 0 runtime. These documents define target architecture and delivery gates; they do not claim live map, multiplayer, AR/VR, blockchain, or pool deployments.
+
+- [GAIA Living World architecture blueprint](docs/GAIA_LIVING_WORLD_BLUEPRINT.md)
+- [CRYPTIC Miner → future Oasis Pool integration contract](docs/OASIS_MINING_INTEGRATION.md)
+- [Phase evidence gate specification](docs/PHASE_EVIDENCE_GATE.md)
+- [Executable phase manifest validator](tools/phase_gate.py)
+- [Phase gate tests](tests/test_phase_gate.py)
+
+Run the validator against a reviewed evidence manifest:
+
+```bash
+python3 tools/phase_gate.py path/to/phase-evidence.json
+```
+
+The validator checks manifest structure and rejects declared mock/simulated mining inputs, expired registry evidence, missing signature/revocation assertions, and test ledgers with production consumers. It does not connect to a registry or cryptographically verify a signature; the actual runtime and reviewer must independently establish those facts.
+
