@@ -1,0 +1,44 @@
+# GAIA / NEXUS — Full Execution Package
+**Hosted in:** `machackabook/ideal-enigma` (main)  
+**Status:** Active fiscal target under Continuity Engine / Fiscal Arbitrage 100%  
+**Numeral:** 137451921129154222  
+**Generated:** 2026-11-27
+
+## Purpose
+This is the concrete, executable specification for building GAIA / NEXUS as a modular living-world platform.  
+Agents do **not** brainstorm product direction. They execute against the ledger, record evidence, and stop at human gates.
+
+## Source of Truth Hierarchy
+1. GitHub issues + PRs in this repository (and linked repos)
+2. `backlog/tasks.json` + `backlog/tasks.csv` (machine ledger)
+3. `docs/MASTER_EXECUTION_SPEC.md` (human-readable master)
+4. Generated PDF snapshots (when produced)
+
+Chat transcripts are **not** task state.
+
+## Quick Start for Agents
+1. Read `AGENT_OPERATING_MANUAL.md`
+2. Claim only READY tasks whose dependencies are DONE
+3. Work on a dedicated branch
+4. Open PR with evidence
+5. Never mark DONE without merged PR + CI + independent review
+
+## Fiscal Context
+Under Fiscal Arbitrage 100% this package is the primary resource-allocation and opportunity target.  
+Stripe (Cryptic News LLC) and Coinbase surfaces are monitored; any real capital movement still requires explicit human approval.
+
+## Directory Layout
+```
+gaia-nexus-execution/
+├── README.md                          ← this file
+├── AGENT_OPERATING_MANUAL.md
+├── docs/
+│   └── MASTER_EXECUTION_SPEC.md
+├── backlog/
+│   ├── tasks.json
+│   └── tasks.csv
+└── agent-prompts/
+    └── master-orchestrator.md
+```
+
+Google Drive enhance/advance loops remain FULL STOP.

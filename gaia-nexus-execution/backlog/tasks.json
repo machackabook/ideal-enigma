@@ -1,0 +1,91 @@
+{
+  "project": "GAIA / NEXUS",
+  "version": "1.0.0-proposed",
+  "generated_on": "2026-11-27",
+  "host_repo": "machackabook/ideal-enigma",
+  "source_of_truth": "GitHub issues + this ledger; PDF is snapshot only",
+  "statuses": ["PROPOSED", "READY", "CLAIMED", "IN_PROGRESS", "REVIEW", "VERIFIED", "DONE", "BLOCKED", "REJECTED", "REVERTED"],
+  "completion_rule": "DONE requires merged PR, passing required checks, independent review, and linked evidence.",
+  "tasks": [
+    {
+      "id": "GOV-001",
+      "workstream": "GOV",
+      "phase": "Foundation",
+      "title": "Create canonical repository structure and protected main",
+      "acceptance_criteria": "Branch protection requires PR + passing checks; README and constitution present.",
+      "status": "READY",
+      "dependencies": [],
+      "human_approval_required": false
+    },
+    {
+      "id": "GOV-002",
+      "workstream": "GOV",
+      "phase": "Foundation",
+      "title": "Commit constitution, AGENTS.md and contribution rules",
+      "acceptance_criteria": "Every agent can find scope, permissions, and workflow rules at repo root.",
+      "status": "READY",
+      "dependencies": ["GOV-001"],
+      "human_approval_required": false
+    },
+    {
+      "id": "GOV-003",
+      "workstream": "GOV",
+      "phase": "Foundation",
+      "title": "Create machine-readable task ledger schema",
+      "acceptance_criteria": "Schema validates task ID, dependency, status, owner, acceptance, and evidence fields.",
+      "status": "READY",
+      "dependencies": ["GOV-001"],
+      "human_approval_required": false
+    },
+    {
+      "id": "WLD-001",
+      "workstream": "WLD",
+      "phase": "Core",
+      "title": "Specify world coordinate reference and units",
+      "acceptance_criteria": "Coordinate conventions, bounds, precision and transforms are tested.",
+      "status": "PROPOSED",
+      "dependencies": ["GOV-003"],
+      "human_approval_required": false
+    },
+    {
+      "id": "WLD-002",
+      "workstream": "WLD",
+      "phase": "Core",
+      "title": "Specify chunk addressing and chunk lifecycle",
+      "acceptance_criteria": "Chunk IDs are deterministic and versioned.",
+      "status": "PROPOSED",
+      "dependencies": ["WLD-001"],
+      "human_approval_required": false
+    },
+    {
+      "id": "REN-001",
+      "workstream": "REN",
+      "phase": "Core",
+      "title": "Choose renderer and record ADR",
+      "acceptance_criteria": "Choice matches browser targets, licensing and team skills.",
+      "status": "PROPOSED",
+      "dependencies": ["WLD-001"],
+      "human_approval_required": false
+    },
+    {
+      "id": "DAT-001",
+      "workstream": "DAT",
+      "phase": "Core",
+      "title": "Define persistence API and repository boundary",
+      "acceptance_criteria": "World engine does not depend on a specific storage vendor.",
+      "status": "PROPOSED",
+      "dependencies": ["WLD-001"],
+      "human_approval_required": false
+    },
+    {
+      "id": "SEC-001",
+      "workstream": "SEC",
+      "phase": "Cross-cutting",
+      "title": "Create system-wide threat model",
+      "acceptance_criteria": "Assets, trust boundaries, attackers and mitigations are documented.",
+      "status": "PROPOSED",
+      "dependencies": ["GOV-002"],
+      "human_approval_required": true
+    }
+  ]
+}
