@@ -17,7 +17,7 @@ Agents do **not** brainstorm product direction. They execute against the ledger,
 Chat transcripts are **not** task state.
 
 ## Quick Start for Agents
-1. Read repository-root `AGENTS.md` and `AGENT_OPERATING_MANUAL.md`
+1. Read repository-root `AGENTS.md`, `CONSTITUTION.md`, and `CONTRIBUTING.md`, then `AGENT_OPERATING_MANUAL.md`
 2. Validate the ledger: `python3 gaia-nexus-execution/tools/validate_backlog.py`
 3. Claim only READY tasks whose dependencies are DONE
 4. Work on a dedicated branch
@@ -32,9 +32,11 @@ Stripe (Cryptic News LLC) and Coinbase surfaces are monitored; any real capital 
 ```
 gaia-nexus-execution/
 ├── README.md                          ← this file
+├── docs/                              ← execution specs and staged gates
 ├── AGENT_OPERATING_MANUAL.md
 ├── docs/
-│   └── MASTER_EXECUTION_SPEC.md
+│   ├── MASTER_EXECUTION_SPEC.md
+│   └── EXECUTION_SEQUENCE.md
 ├── backlog/
 │   ├── tasks.json                    ← canonical task ledger
 │   └── tasks.csv                     ← generated projection
@@ -74,3 +76,13 @@ A GitHub Actions workflow at `.github/workflows/gaia-nexus-backlog.yml` runs the
 The first governance increment adds repository-wide agent guardrails, a JSON Schema, a dependency/evidence validator, a deterministic CSV projection, and focused contract tests. The initial ledger's GOV-002 and GOV-003 entries are PROPOSED until GOV-001's dependency is genuinely complete. No task is marked DONE by this change.
 
 Copyright: The Architect / Nexus / Cryptic News LLC / Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia / ID: 137451921129154222|040592|433855274.
+
+
+## Governance documents
+
+- Repository constitution: [`/CONSTITUTION.md`](../../CONSTITUTION.md)
+- Contribution workflow: [`/CONTRIBUTING.md`](../../CONTRIBUTING.md)
+- Repository agent rules: [`/AGENTS.md`](../../AGENTS.md)
+- Staged implementation sequence: [`docs/EXECUTION_SEQUENCE.md`](docs/EXECUTION_SEQUENCE.md)
+
+The sequence groups the 31-task ledger into governance, world kernel, renderer/creator, identity/collaboration, security/operations/recovery, public preview/release, and a deferred economy stage. Stage exit gates are evidence-based; documentation alone does not satisfy implementation acceptance.
