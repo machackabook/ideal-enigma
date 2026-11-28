@@ -34,6 +34,16 @@ class BacklogContracts(unittest.TestCase):
         data["tasks"][1]["status"] = "READY"
         self.assertTrue(any("READY dependency" in e for e in validator.validate(data)))
 
+    def test_malformed_task_ids_are_rejected(self):
+        data = copy.deepcopy(self.data)
+        data["tasks"][0]["id"] = "bad-id"
+        self.assertTrue(any("WORKSTREAM-NNN" in e for e in validator.validate(data)))
+
+    def test_verified_tasks_require_evidence(self):
+        data = copy.deepcopy(self.data)
+        data["tasks"][0]["status"] = "VERIFIED"
+        self.assertTrue(any("VERIFIED requires linked evidence" in e for e in validator.validate(data)))
+
     def test_cycles_are_rejected(self):
         data = copy.deepcopy(self.data)
         data["tasks"][0]["dependencies"] = ["GOV-002"]
