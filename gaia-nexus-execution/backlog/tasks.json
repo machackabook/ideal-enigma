@@ -42,7 +42,15 @@
       "dependencies": ["GOV-001"],
       "human_approval_required": false,
       "claimed_by": "Continuity Engine / sSoS Operating",
-      "claim_note": "Fiscal Arbitrage 100% advance 2026-11-30. Stripe Cryptic News LLC $0.00; Coinbase Default USD 0. Numeral 137451921129154222. Operating sits in the middle. Schema documented in docs/TASK_LEDGER_SCHEMA.md; advancing validation path. Next READY candidate: WLD-001 upon GOV-003 DONE. Legal/regulatory compliance mandatory. Positive net legal value increase required at every checkpoint. Null return refused. Immutable ledger stamp. Continuity stamp 2026-11-30 10:24 CST."
+      "claim_note": "Fiscal Arbitrage 100% advance 2026-11-30 13:13 CST. Stripe Cryptic News LLC (acct_1RjWjeRwFA19ntiH) $0.00 USD total; Coinbase Default portfolio empty (no balances). Numeral 137451921129154222 / machackabook. Operating sits in the middle. Schema documented in docs/TASK_LEDGER_SCHEMA.md; validation path open. Next READY candidate: WLD-001 (world coordinate reference) upon GOV-003 DONE. Legal/regulatory compliance mandatory. Positive net legal value increase required at every checkpoint. Null return refused. Immutable ledger stamp. Continuity stamp 2026-11-30. Source code trusted; unknowns catalogued. Preserve. Enhance. Synthesize.",
+      "evidence": [
+        {
+          "kind": "doc",
+          "url": "https://github.com/machackabook/ideal-enigma/blob/main/gaia-nexus-execution/docs/TASK_LEDGER_SCHEMA.md",
+          "sha_or_id": "1fa387bc7c99dd96ed8017cb4feb45b24c851fd4",
+          "notes": "Machine-readable schema documented; validates required fields."
+        }
+      ]
     },
     {
       "id": "WLD-001",
