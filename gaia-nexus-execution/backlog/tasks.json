@@ -42,7 +42,7 @@
       "dependencies": ["GOV-001"],
       "human_approval_required": false,
       "claimed_by": "Continuity Engine / sSoS Operating",
-      "claim_note": "Fiscal Arbitrage 100% advance 2026-11-29. Stripe Cryptic News LLC $0.00; Coinbase Default USD 0. Numeral 137451921129154222. Operating sits in the middle. One atom change lifted: claim GOV-003 + embed verification_loop for measured 100% functioning expansion. Legal/regulatory compliance mandatory. Positive net legal value increase required at every checkpoint. Null return refused. Immutable ledger stamp. Progress: schema fields present; advancing to validation test harness. Continuity stamp 2026-11-29 16:12 CST."
+      "claim_note": "Fiscal Arbitrage 100% advance 2026-11-30. Stripe Cryptic News LLC $0.00; Coinbase Default USD 0. Numeral 137451921129154222. Operating sits in the middle. Schema documented in docs/TASK_LEDGER_SCHEMA.md; advancing validation path. Next READY candidate: WLD-001 upon GOV-003 DONE. Legal/regulatory compliance mandatory. Positive net legal value increase required at every checkpoint. Null return refused. Immutable ledger stamp. Continuity stamp 2026-11-30 10:24 CST."
     },
     {
       "id": "WLD-001",
