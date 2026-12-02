@@ -61,3 +61,25 @@ plaintext ingestion path, or change the Stage 0 release bundle. The canonical
 CRYPTIC bounded ingestion runtime has an encrypted-only mode on its feature
 branch; release integration requires CI, independent review, and an explicit
 migration plan for existing plaintext data.
+
+
+## ADAM / SOS integration contract
+
+The canonical CRYPTIC feature branch also includes opt-in downstream gates:
+
+- ADAM's `AdamCommitStore` accepts commits only when configured with
+  `require_ccpp=True`, a `CCPPReceiptVerifier`, and a fresh
+  `CRYPTIC-CCPP-ADAM-STATE-ADMISSION/1` receipt bound to
+  `adam-state-commit`.
+- SOS's `VirtualComputer` can require fresh
+  `CRYPTIC-CCPP-SOS-OPERATION-ADMISSION/1` receipts for extension install,
+  capability grant, revocation, and command execution. The receipt must match
+  the exact action and resource; the existing signed SOS capability grant is
+  still required independently.
+- CCPP receipt references bind a ledger ID, sequence, and record hash. The
+  verifier audits the complete chain and enforces a short validity window.
+
+These integrations remain opt-in until each runtime is configured with its
+own ledger verifier, key custody, explicit source/operation grants, and
+independent tests. A verifier callback must never be replaced by a permissive
+stub in production.
