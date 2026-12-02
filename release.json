@@ -36,6 +36,6 @@
     "tools/package.py": "6181d46bdbaf55fe3234818fa76d39b46f5db0ab698c01e616668f669b953184",
     "tools/verify.py": "37ca15c5ff0fa1d2aa4a1eedf4b5ec3da6f28bedbbfd21d8f1aa6ecc08ec7916",
     "tools/ccpp_bridge.py": "54ed7d4de67a7819ca1afa1f37abc39cd7e9356fa11cbf26b0c87cbf1503626c",
-    "docs/CCPP_POLICY_BRIDGE.md": "8867a085f69730f527f9eedbb0115684ac434ea7608f50b5dbb4435b760762c3"
+    "docs/CCPP_POLICY_BRIDGE.md": "d931314b68812c0e268db2c7b983b04be4a665507cb6825f50d2c960bd977ccf"
   }
 }
