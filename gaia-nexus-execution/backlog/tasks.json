@@ -139,14 +139,14 @@
       "workstream": "SEC",
       "phase": "Cross-cutting",
       "title": "Adopt CCPP as the shared protected-data and computation admission contract",
-      "acceptance_criteria": "CRYPTIC provides encrypted-only bounded ingestion, strict receipt/vault verification, fail-closed B/P/D/V admission, and governed mining/pool adapters; UNIOMNI verifies receipts and referenced ciphertext; GAIA/NEXUS/ADAM/Sentinel/SOS/TDOC/orchestrator contracts document mandatory gates; migration of legacy plaintext stores is inventoried, consented, tested, and independently reviewed; required CI passes and a human reviewer approves promotion.",
+      "acceptance_criteria": "CRYPTIC provides encrypted-only bounded ingestion, strict receipt/vault verification, fail-closed B/P/D/V admission, governed mining/pool adapters, ADAM commit gate, SOS action/resource gate, read-only Sentinel audit, and action-specific orchestrator/memory/Atlas/TDOC/GOD gate adapters; UNIOMNI verifies receipts and referenced ciphertext; GAIA/NEXUS/ADAM/Sentinel/SOS/TDOC/orchestrator contracts document mandatory gates; migration of legacy plaintext stores is inventoried, consented, tested, and independently reviewed; required CI passes and a human reviewer approves promotion.",
       "status": "IN_PROGRESS",
       "dependencies": [
         "GOV-002"
       ],
       "human_approval_required": true,
       "claimed_by": "CCPP integration workstream",
-      "claim_note": "Feature-branch implementation underway. No release promotion until CI, independent security review, source/key custody review, and explicit migration approval.",
+      "claim_note": "Feature-branch implementation underway across canonical CRYPTIC and UNIOMNI handoff. The orchestrator/memory/Atlas/TDOC/GOD adapters are reusable gates; they are not considered fully integrated until their concrete downstream execution paths call them. No release promotion until CI, independent security review, source/key custody review, and explicit migration approval.",
       "evidence": [
         {
           "kind": "pull_request",
