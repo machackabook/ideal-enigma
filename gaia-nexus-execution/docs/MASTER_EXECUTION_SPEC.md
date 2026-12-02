@@ -103,3 +103,16 @@ Implementation status is tracked in SEC-CCPP-001. CCPP's canonical encrypted
 ingestion gateway is being integrated in Azazeleous/CRYPTIC; UNIOMNI currently
 has a read-only receipt/vault verifier and handoff specification. Existing
 plaintext paths remain legacy until migrated and independently verified.
+
+
+## Cross-system CCPP action gates
+
+The canonical CRYPTIC package now provides action-specific adapters for
+orchestrator job scheduling, memory promotion, Atlas indexing, TDOC artifact
+promotion, and GOD stage admission. Each requires a fresh receipt reference
+whose verified event matches the exact action, purpose, and resource ID.
+
+These are reusable gate contracts. A downstream component is not considered
+integrated until its own execution path invokes the appropriate gate with a
+real ledger verifier. Documentation alone does not authorize a bypass or
+establish production enforcement.
