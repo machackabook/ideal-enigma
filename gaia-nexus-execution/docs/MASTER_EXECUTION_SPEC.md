@@ -69,3 +69,50 @@ The PDF (when generated) is a snapshot; the GitHub ledger is authoritative.
 
 ## Start command for the orchestrator
 Read the entire package. Audit the repository. Convert the ledger into GitHub Issues. Build in dependency order. Do not ask for routine product ideas. Make conservative implementation choices inside the approved boundaries and record material choices as ADRs. Start with GOV tasks, then the smallest end-to-end world slice. Every task must leave evidence. Do not enable deferred systems merely because they appear in the vision. Stop only for a real blocker, missing permission, or a mandatory human approval gate.
+
+
+## Cross-cutting data governance — CCPP v1.1
+
+CRYPTIC Computation Procedures & Policy (CCPP) is the shared policy boundary
+for protected data ingestion and governed computation across CRYPTIC, GAIA,
+NEXUS, ADAM, GOD, Sentinel, SOS, Atlas, and mining services.
+
+The canonical lifecycle is:
+`DISCOVER → IDENTIFY → CLASSIFY → AUTHORIZE → BOUND → SEGMENT → ENCRYPT
+→ VERIFY → RECEIPT → ADMIT → CONSUME → AUDIT`.
+
+CCPP uses maintained authenticated-encryption implementations and
+cryptographic receipts. It does not introduce custom cryptographic primitives,
+make cryptographic hashes reversible, or replace consensus proof algorithms.
+Unknown authorization, missing provenance, invalid receipts, and incomplete
+inverse proofs result in HOLD.
+
+ADAM retains Observe → Propose → Validate → Promote. CCPP evidence is required
+at Validate; no agent or subsystem may bypass capability scopes or source
+permissions. Sentinel audits policy bypasses, missing receipts, chain breaks,
+stale grants, and unencrypted restricted data. SOS and orchestrator actions
+must use capability-scoped adapters. TDOC artifacts must link their source
+receipt, schema, version, and provenance.
+
+History reconstruction is limited to user-authorized exports and explicitly
+connected sources. Preserve source IDs, timestamps, conversation IDs, hashes,
+and known ordering gaps. Do not claim complete history until the source
+inventory and reconciliation evidence support that claim.
+
+Implementation status is tracked in SEC-CCPP-001. CCPP's canonical encrypted
+ingestion gateway is being integrated in Azazeleous/CRYPTIC; UNIOMNI currently
+has a read-only receipt/vault verifier and handoff specification. Existing
+plaintext paths remain legacy until migrated and independently verified.
+
+
+## Cross-system CCPP action gates
+
+The canonical CRYPTIC package now provides action-specific adapters for
+orchestrator job scheduling, memory promotion, Atlas indexing, TDOC artifact
+promotion, and GOD stage admission. Each requires a fresh receipt reference
+whose verified event matches the exact action, purpose, and resource ID.
+
+These are reusable gate contracts. A downstream component is not considered
+integrated until its own execution path invokes the appropriate gate with a
+real ledger verifier. Documentation alone does not authorize a bypass or
+establish production enforcement.

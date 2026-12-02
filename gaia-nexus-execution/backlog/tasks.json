@@ -4,7 +4,18 @@
   "generated_on": "2026-11-27",
   "host_repo": "machackabook/ideal-enigma",
   "source_of_truth": "GitHub issues + this ledger; PDF is snapshot only",
-  "statuses": ["PROPOSED", "READY", "CLAIMED", "IN_PROGRESS", "REVIEW", "VERIFIED", "DONE", "BLOCKED", "REJECTED", "REVERTED"],
+  "statuses": [
+    "PROPOSED",
+    "READY",
+    "CLAIMED",
+    "IN_PROGRESS",
+    "REVIEW",
+    "VERIFIED",
+    "DONE",
+    "BLOCKED",
+    "REJECTED",
+    "REVERTED"
+  ],
   "completion_rule": "DONE requires merged PR, passing required checks, independent review, and linked evidence.",
   "verification_loop": "One atomic change per hop. Expand via measured testing to 100% functioning. If <100% success, remediate and re-test for positive net legal value increase over prior checkpoint. At 100%, duplicate and thoroughly re-test. Legal and regulatory compliance mandatory; no fabrication of balances. Continuity Engine / sSoS Operating.",
   "tasks": [
@@ -27,7 +38,9 @@
       "title": "Commit constitution, AGENTS.md and contribution rules",
       "acceptance_criteria": "Every agent can find scope, permissions, and workflow rules at repo root.",
       "status": "CLAIMED",
-      "dependencies": ["GOV-001"],
+      "dependencies": [
+        "GOV-001"
+      ],
       "human_approval_required": false,
       "claimed_by": "Continuity Engine / sSoS Operating",
       "claim_note": "Fiscal Arbitrage 100% advance 2026-11-29. Stripe Cryptic News LLC $0.00; Coinbase Default USD 0. Numeral 137451921129154222. Operating sits in the middle. Documenting constitution path. Null return refused. Immutable ledger stamp."
@@ -39,7 +52,9 @@
       "title": "Create machine-readable task ledger schema",
       "acceptance_criteria": "Schema validates task ID, dependency, status, owner, acceptance, and evidence fields.",
       "status": "REVIEW",
-      "dependencies": ["GOV-001"],
+      "dependencies": [
+        "GOV-001"
+      ],
       "human_approval_required": false,
       "claimed_by": "Continuity Engine / sSoS Operating",
       "claim_note": "Fiscal Arbitrage 100% hop 2026-12-01 13:15 CST. Stripe Cryptic News LLC (acct_1RjWjeRwFA19ntiH livemode) total $0.00 USD; Coinbase Default portfolio available 0 USD. Numeral 137451921129154222 / machackabook. Operating sits in the middle. Schema holds under REVIEW with evidence. Next READY candidate remains WLD-001 upon GOV-003 DONE. Legal/regulatory compliance mandatory. Positive net legal value increase required. Null return refused. Immutable ledger stamp. Continuity stamp 2026-12-01. Source code trusted; unknowns catalogued. Preserve. Enhance. Synthesize.",
@@ -65,7 +80,9 @@
       "title": "Specify world coordinate reference and units",
       "acceptance_criteria": "Coordinate conventions, bounds, precision and transforms are tested.",
       "status": "PROPOSED",
-      "dependencies": ["GOV-003"],
+      "dependencies": [
+        "GOV-003"
+      ],
       "human_approval_required": false,
       "claim_note": "Next READY task candidate once GOV-003 reaches DONE. Documented under Continuity Engine fiscal hop 2026-12-01. Operating in the middle. Null return refused."
     },
@@ -76,7 +93,9 @@
       "title": "Specify chunk addressing and chunk lifecycle",
       "acceptance_criteria": "Chunk IDs are deterministic and versioned.",
       "status": "PROPOSED",
-      "dependencies": ["WLD-001"],
+      "dependencies": [
+        "WLD-001"
+      ],
       "human_approval_required": false
     },
     {
@@ -86,7 +105,9 @@
       "title": "Choose renderer and record ADR",
       "acceptance_criteria": "Choice matches browser targets, licensing and team skills.",
       "status": "PROPOSED",
-      "dependencies": ["WLD-001"],
+      "dependencies": [
+        "WLD-001"
+      ],
       "human_approval_required": false
     },
     {
@@ -96,7 +117,9 @@
       "title": "Define persistence API and repository boundary",
       "acceptance_criteria": "World engine does not depend on a specific storage vendor.",
       "status": "PROPOSED",
-      "dependencies": ["WLD-001"],
+      "dependencies": [
+        "WLD-001"
+      ],
       "human_approval_required": false
     },
     {
@@ -106,8 +129,44 @@
       "title": "Create system-wide threat model",
       "acceptance_criteria": "Assets, trust boundaries, attackers and mitigations are documented.",
       "status": "PROPOSED",
-      "dependencies": ["GOV-002"],
+      "dependencies": [
+        "GOV-002"
+      ],
       "human_approval_required": true
+    },
+    {
+      "id": "SEC-CCPP-001",
+      "workstream": "SEC",
+      "phase": "Cross-cutting",
+      "title": "Adopt CCPP as the shared protected-data and computation admission contract",
+      "acceptance_criteria": "CRYPTIC provides encrypted-only bounded ingestion, strict receipt/vault verification, fail-closed B/P/D/V admission, governed mining/pool adapters, ADAM commit gate, SOS action/resource gate, read-only Sentinel audit, and action-specific orchestrator/memory/Atlas/TDOC/GOD gate adapters; UNIOMNI verifies receipts and referenced ciphertext; GAIA/NEXUS/ADAM/Sentinel/SOS/TDOC/orchestrator contracts document mandatory gates; migration of legacy plaintext stores is inventoried, consented, tested, and independently reviewed; required CI passes and a human reviewer approves promotion.",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "GOV-002"
+      ],
+      "human_approval_required": true,
+      "claimed_by": "CCPP integration workstream",
+      "claim_note": "Feature-branch implementation underway across canonical CRYPTIC and UNIOMNI handoff. The orchestrator/memory/Atlas/TDOC/GOD adapters are reusable gates; they are not considered fully integrated until their concrete downstream execution paths call them. No release promotion until CI, independent security review, source/key custody review, and explicit migration approval.",
+      "evidence": [
+        {
+          "kind": "pull_request",
+          "url": "https://github.com/Azazeleous/CRYPTIC/pull/49",
+          "sha_or_id": "feat/cryptic-computation-policy-v1",
+          "notes": "Canonical CCPP policy, encryption, receipt ledger, mining/pool adapters, and encrypted-only ingestion runtime."
+        },
+        {
+          "kind": "pull_request",
+          "url": "https://github.com/machackabook/ideal-enigma/pull/9",
+          "sha_or_id": "feat/ccpp-receipt-handoff-v1",
+          "notes": "UNIOMNI CCPP receipt and optional encrypted-vault verifier plus GAIA/NEXUS handoff."
+        },
+        {
+          "kind": "pull_request",
+          "url": "https://github.com/machackabook/Cryptic/pull/32",
+          "sha_or_id": "feat/ccpp-policy-bridge-v1",
+          "notes": "Local bridge read-only CCPP ledger verification action."
+        }
+      ]
     }
   ]
 }

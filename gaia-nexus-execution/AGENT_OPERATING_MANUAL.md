@@ -41,3 +41,38 @@
 ```
 
 An agent may propose completion; only the coordinator or independent reviewer updates the canonical ledger status.
+
+
+## CCPP data and execution gate
+
+- Protected ingestion and computation must use the canonical CRYPTIC CCPP
+  adapter contract.
+- Require source identity, purpose, classification, explicit consent and
+  authorization, bounded resource use, authenticated encryption, independent
+  verification, and a committed receipt.
+- Unknown evidence is HOLD. Never turn missing evidence into an implicit pass.
+- Never write keys, bearer tokens, raw credentials, or restricted plaintext
+  into receipts, logs, telemetry, Git, or release bundles.
+- Verify CCPP receipt chains before indexing, memory promotion, mining, or
+  other downstream consumption.
+- Existing plaintext paths must be marked LEGACY and kept out of new protected
+  ingestion flows until a reviewed migration is complete.
+- History reconstruction uses authorized exports or explicitly connected
+  sources only; preserve timestamps, source IDs, conversation IDs, content
+  hashes, and uncertainty about ordering/completeness.
+- CCPP does not authorize mining, wallet access, external writes, deployments,
+  or financial actions. Those remain separately capability-scoped and subject
+  to their existing human-approval gates.
+
+
+## Cross-system CCPP action gates
+
+The canonical CRYPTIC package now provides action-specific adapters for
+orchestrator job scheduling, memory promotion, Atlas indexing, TDOC artifact
+promotion, and GOD stage admission. Each requires a fresh receipt reference
+whose verified event matches the exact action, purpose, and resource ID.
+
+These are reusable gate contracts. A downstream component is not considered
+integrated until its own execution path invokes the appropriate gate with a
+real ledger verifier. Documentation alone does not authorize a bypass or
+establish production enforcement.
