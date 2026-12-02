@@ -63,3 +63,16 @@ An agent may propose completion; only the coordinator or independent reviewer up
 - CCPP does not authorize mining, wallet access, external writes, deployments,
   or financial actions. Those remain separately capability-scoped and subject
   to their existing human-approval gates.
+
+
+## Cross-system CCPP action gates
+
+The canonical CRYPTIC package now provides action-specific adapters for
+orchestrator job scheduling, memory promotion, Atlas indexing, TDOC artifact
+promotion, and GOD stage admission. Each requires a fresh receipt reference
+whose verified event matches the exact action, purpose, and resource ID.
+
+These are reusable gate contracts. A downstream component is not considered
+integrated until its own execution path invokes the appropriate gate with a
+real ledger verifier. Documentation alone does not authorize a bypass or
+establish production enforcement.
