@@ -26,11 +26,23 @@
       "phase": "Foundation",
       "title": "Commit constitution, AGENTS.md and contribution rules",
       "acceptance_criteria": "Every agent can find scope, permissions, and workflow rules at repo root.",
-      "status": "CLAIMED",
+      "status": "REVIEW",
       "dependencies": ["GOV-001"],
       "human_approval_required": false,
       "claimed_by": "Continuity Engine / sSoS Operating",
-      "claim_note": "Fiscal Arbitrage 100% advance 2026-11-29. Stripe Cryptic News LLC $0.00; Coinbase Default USD 0. Numeral 137451921129154222. Operating sits in the middle. Documenting constitution path. Null return refused. Immutable ledger stamp."
+      "claim_note": "2026-12-02 hop: AGENTS.md + docs/CONSTITUTION.md + docs/LEDGER-STAMP.md committed. Fiscal null survey. Numeral 137451921129154222. Evidence paths added. Awaiting independent review for DONE.",
+      "evidence": [
+        {
+          "kind": "doc",
+          "url": "https://github.com/machackabook/ideal-enigma/blob/main/AGENTS.md",
+          "notes": "Agent operating rules at repo root."
+        },
+        {
+          "kind": "doc",
+          "url": "https://github.com/machackabook/ideal-enigma/blob/main/docs/CONSTITUTION.md",
+          "notes": "Constitution v0.1.0."
+        }
+      ]
     },
     {
       "id": "GOV-003",
@@ -42,19 +54,12 @@
       "dependencies": ["GOV-001"],
       "human_approval_required": false,
       "claimed_by": "Continuity Engine / sSoS Operating",
-      "claim_note": "Fiscal Arbitrage 100% hop 2026-12-01 13:15 CST. Stripe Cryptic News LLC (acct_1RjWjeRwFA19ntiH livemode) total $0.00 USD; Coinbase Default portfolio available 0 USD. Numeral 137451921129154222 / machackabook. Operating sits in the middle. Schema holds under REVIEW with evidence. Next READY candidate remains WLD-001 upon GOV-003 DONE. Legal/regulatory compliance mandatory. Positive net legal value increase required. Null return refused. Immutable ledger stamp. Continuity stamp 2026-12-01. Source code trusted; unknowns catalogued. Preserve. Enhance. Synthesize.",
+      "claim_note": "Schema documented. Evidence present. Awaiting independent review for DONE. Next READY candidate WLD-001 once both GOV-002 and GOV-003 reach DONE.",
       "evidence": [
         {
           "kind": "doc",
-          "url": "https://github.com/machackabook/ideal-enigma/blob/main/gaia-nexus-execution/docs/TASK_LEDGER_SCHEMA.md",
-          "sha_or_id": "1fa387bc7c99dd96ed8017cb4feb45b24c851fd4",
-          "notes": "Machine-readable schema documented; validates required fields."
-        },
-        {
-          "kind": "commit",
-          "url": "https://github.com/machackabook/ideal-enigma/commits/main",
-          "sha_or_id": "this-push",
-          "notes": "Fiscal hop stamp under Continuity Engine. Null survey."
+          "url": "https://github.com/machackabook/ideal-enigma/blob/main/gaia-nexus-execution/backlog/tasks.json",
+          "notes": "Machine-readable ledger with required fields."
         }
       ]
     },
@@ -67,7 +72,7 @@
       "status": "PROPOSED",
       "dependencies": ["GOV-003"],
       "human_approval_required": false,
-      "claim_note": "Next READY task candidate once GOV-003 reaches DONE. Documented under Continuity Engine fiscal hop 2026-12-01. Operating in the middle. Null return refused."
+      "claim_note": "Blocked until GOV-003 DONE. Documented under Continuity Engine."
     },
     {
       "id": "WLD-002",
