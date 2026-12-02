@@ -17,7 +17,7 @@ class CCPPVerifyTests(unittest.TestCase):
             path = Path(temp) / "ccpp.jsonl"
             first = self.make_record(0, "0" * 64, {"action": "ingest"})
             second = self.make_record(1, first["record_hash"], {"action": "verify"})
-            path.write_text("\n".join(map(json.dumps, (first, second))) + "\n")
+            path.write_bytes(b"\n".join(canonical(row) for row in (first, second)) + b"\n")
             self.assertTrue(verify(path)["valid"])
             self.assertEqual(verify(path)["records"], 2)
 
@@ -26,7 +26,7 @@ class CCPPVerifyTests(unittest.TestCase):
             path = Path(temp) / "ccpp.jsonl"
             row = self.make_record(0, "0" * 64, {"action": "ingest"})
             row["event"]["action"] = "rewrite"
-            path.write_text(json.dumps(row) + "\n")
+            path.write_bytes(canonical(row) + b"\n")
             self.assertFalse(verify(path)["valid"])
 
     def test_rejects_mining_receipt_without_authorization(self):
@@ -37,7 +37,7 @@ class CCPPVerifyTests(unittest.TestCase):
                 "consent_granted": True, "authorized": False,
                 "receipt_verified": True,
             })
-            path.write_text(json.dumps(row) + "\n")
+            path.write_bytes(canonical(row) + b"\n")
             self.assertFalse(verify(path)["valid"])
 
 
