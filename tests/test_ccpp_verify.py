@@ -41,5 +41,33 @@ class CCPPVerifyTests(unittest.TestCase):
             self.assertFalse(verify(path)["valid"])
 
 
+    def test_missing_ledger_is_not_a_valid_empty_receipt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            self.assertFalse(verify(Path(temp) / "missing.jsonl")["valid"])
+
+    def test_vault_receipt_requires_matching_ciphertext_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            vault = root / "vault"
+            vault.mkdir()
+            envelope = {"schema": "CRYPTIC-CCPP-ENVELOPE/1",
+                        "object_id": "object-1", "segments": [{"index": 0}]}
+            raw_object = canonical(envelope)
+            (vault / "object-1.ccpp.json").write_bytes(raw_object)
+            event = {
+                "schema": "CRYPTIC-CCPP-INGESTION-OBJECT/1",
+                "consent_granted": True, "authorized": True,
+                "object_id": "object-1", "object_path": "object-1.ccpp.json",
+                "object_sha256": hashlib.sha256(raw_object).hexdigest(),
+            }
+            row = self.make_record(0, "0" * 64, event)
+            ledger = root / "ccpp.jsonl"
+            ledger.write_bytes(canonical(row) + b"\\n")
+            self.assertTrue(verify(ledger, vault)["valid"])
+            (vault / "object-1.ccpp.json").write_bytes(b"tampered")
+            self.assertFalse(verify(ledger, vault)["valid"])
+
+
+
 if __name__ == "__main__":
     unittest.main()
