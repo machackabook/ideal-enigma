@@ -36,7 +36,7 @@ def verify(path, vault=None):
             for line_number, raw in enumerate(stream, 1):
                 if len(raw) > 16 * 1024 * 1024:
                     raise ValueError("record_too_large")
-                if not raw.endswith(b"\\n"):
+                if not raw.endswith(b"\n"):
                     raise ValueError("missing_newline")
                 row = json.loads(raw[:-1].decode("utf-8"))
                 if not isinstance(row, dict) or set(row) != RECORD_KEYS:
