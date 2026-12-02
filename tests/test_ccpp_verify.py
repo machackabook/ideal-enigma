@@ -62,7 +62,7 @@ class CCPPVerifyTests(unittest.TestCase):
             }
             row = self.make_record(0, "0" * 64, event)
             ledger = root / "ccpp.jsonl"
-            ledger.write_bytes(canonical(row) + b"\\n")
+            ledger.write_bytes(canonical(row) + b"\n")
             self.assertTrue(verify(ledger, vault)["valid"])
             (vault / "object-1.ccpp.json").write_bytes(b"tampered")
             self.assertFalse(verify(ledger, vault)["valid"])
