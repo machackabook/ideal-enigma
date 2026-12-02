@@ -1,49 +1,63 @@
-# CCPP → GAIA / NEXUS / UNIOMNI handoff v1
+# CCPP → GAIA / NEXUS / UNIOMNI handoff v1.1
 
-The canonical policy implementation lives in
+## Canonical authority
+
+The policy implementation and encrypted ingestion gateway live in
 [Azazeleous/CRYPTIC](https://github.com/Azazeleous/CRYPTIC), under
-`src/cryptic_policy/`. UNIOMNI consumes its receipts; it does not fork
-cryptographic primitives or claim to be an authority issuer.
+`src/cryptic_policy/`. The bounded ingestion runtime accepts a
+`CCPPIngestionGateway` in encrypted-only mode. UNIOMNI is a consumer of
+verified CCPP receipts; it must not fork cryptographic primitives or grant
+itself authority.
 
-## Local receipt audit
+## Required data lifecycle
+
+`DISCOVER → IDENTIFY → CLASSIFY → AUTHORIZE → BOUND → SEGMENT → ENCRYPT
+→ VERIFY → RECEIPT → ADMIT → INDEX`
+
+No import is allowed to bypass source identity, purpose, classification,
+consent, authorization, size/time bounds, encryption, and receipt verification.
+Unknown evidence is HOLD. Legacy plaintext stores remain explicitly labelled
+legacy until migrated; they are not silently considered CCPP-compliant.
+
+## Receipt verification
 
 From the UNIOMNI repository root:
 
-```bash
-python3 tools/ccpp_verify.py /path/to/ccpp-ledger.jsonl
-```
+    python3 tools/ccpp_verify.py /path/to/ccpp-ledger.jsonl
+    python3 tools/ccpp_verify.py /path/to/ccpp-ledger.jsonl --vault /path/to/encrypted-vault
 
-Exit code 0 means the local hash chain and supported CCPP admission fields
-verify. Exit code 2 means verification failed. The verifier is read-only and
-does not repair, truncate, rewrite, decrypt, or promote any record.
+The verifier is read-only. It checks canonical JSONL shape, sequence,
+previous-hash links, SHA-256 record hashes, mining/pool admission evidence,
+and—when a vault path is supplied—the referenced encrypted envelope files.
 
-## Data flow
+Exit code 0 means the selected checks pass. Exit code 2 means verification
+failed. A missing ledger is not a valid empty receipt chain.
 
-```text
-authorized source
-      │
-      ▼
-CRYPTIC CCPP policy + bounded segmented AEAD
-      │
-      ├── ciphertext envelope
-      └── append-only CCPP receipt ledger
-                    │
-                    ▼
-           UNIOMNI ccpp_verify.py
-                    │
-             verified / HOLD
-                    │
-                    ▼
-       GAIA / NEXUS authorized ingestion
-```
+## Data-handling boundaries
 
-The verifier checks the ledger structure and CCPP mining-admission flags. It
-does not establish issuer identity, external anchoring, trusted time, or
-truthfulness of event claims. Those require separately configured signatures,
-trust roots, and source-specific validation.
+- Preserve original source timestamps, source IDs, conversation IDs, and
+  content hashes as metadata.
+- Deduplicate by content hash without discarding source provenance.
+- Never infer completeness from a partial export or an incomplete source list.
+- Never write restricted plaintext into a CCPP vault, receipt, telemetry, or
+  Git history.
+- Keep key material outside the repository and outside receipts. Receipts may
+  carry a non-secret key reference/version only.
+- Import only user-authorized exports or explicitly connected sources. No
+  bypass of platform permissions, authentication, or export controls.
 
-Do not point the verifier at raw chat exports or plaintext archives. Keep
-ledger files and encrypted envelopes in private local storage; publish only
-explicitly approved metadata. The existing UNIOMNI installer/package manifest
-is not modified by this handoff, so this feature is not yet part of a released
-Stage 0 bundle.
+## ADAM and Sentinel handoff
+
+ADAM's Observe → Propose → Validate → Promote lifecycle consumes CCPP evidence
+at Validate. Sentinel audits missing receipts, chain breaks, stale grants,
+unexpected plaintext files, and scope violations. Neither can convert HOLD
+into PASS without fresh evidence and the required authority.
+
+## Integration status
+
+This repository contains a read-only verifier and handoff contract. It does
+not yet encrypt UNIOMNI's existing conversation notes, rewrite its legacy
+plaintext ingestion path, or change the Stage 0 release bundle. The canonical
+CRYPTIC bounded ingestion runtime has an encrypted-only mode on its feature
+branch; release integration requires CI, independent review, and an explicit
+migration plan for existing plaintext data.
