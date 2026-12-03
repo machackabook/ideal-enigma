@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ideal-enigma/intake-document.schema.json",
+  "title": "Knowledge Intake Sidecar",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "document_id", "source_system", "original_filename",
+    "media_type", "sha256", "byte_length", "submitted_at", "submitted_by",
+    "classification", "license_or_rights", "contains_personal_data",
+    "contains_secrets", "proposed_topics", "promotion_status"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "document_id": {"type": "string", "format": "uuid"},
+    "source_system": {"type": "string", "minLength": 1},
+    "source_uri": {"type": ["string", "null"]},
+    "original_filename": {"type": "string", "minLength": 1},
+    "media_type": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "byte_length": {"type": "integer", "minimum": 0},
+    "submitted_at": {"type": "string", "format": "date-time"},
+    "submitted_by": {"type": "string", "minLength": 1},
+    "classification": {"enum": ["public", "internal", "confidential", "restricted"]},
+    "license_or_rights": {"type": "string", "minLength": 1},
+    "contains_personal_data": {"type": "boolean"},
+    "contains_secrets": {"type": "boolean"},
+    "proposed_topics": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "promotion_status": {"enum": ["pending", "rejected", "approved"]},
+    "reviewer": {"type": ["string", "null"]},
+    "reviewed_at": {"type": ["string", "null"], "format": "date-time"}
+  }
+}

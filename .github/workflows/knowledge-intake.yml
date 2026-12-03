@@ -1,0 +1,39 @@
+name: Knowledge intake validation
+
+on:
+  pull_request:
+    paths:
+      - "intake/**"
+      - "schemas/intake-document.schema.json"
+      - "tools/knowledge_intake.py"
+      - ".github/workflows/knowledge-intake.yml"
+  push:
+    branches:
+      - main
+      - "coordination/**"
+    paths:
+      - "intake/**"
+      - "schemas/intake-document.schema.json"
+      - "tools/knowledge_intake.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: knowledge-intake-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inspect-quarantine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Inventory and verify hashes
+        run: python3 tools/knowledge_intake.py
+      - name: Report boundary
+        run: |
+          echo "Raw documents remain quarantined."
+          echo "This workflow does not promote content into GAIA Memory or NASMesh."
