@@ -1,0 +1,19 @@
+name: Neutronality Symbolic Codec CI
+on:
+  push:
+    branches: ["neutronality/**"]
+    paths: ["integrations/neutronality/**", ".github/workflows/neutronality-symbolic-ci.yml"]
+  pull_request:
+    paths: ["integrations/neutronality/**", ".github/workflows/neutronality-symbolic-ci.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  codec-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m unittest discover -s integrations/neutronality/tests -v
