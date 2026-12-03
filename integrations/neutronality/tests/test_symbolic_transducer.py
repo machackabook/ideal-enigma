@@ -1,5 +1,5 @@
 import unittest
-from integrations.neutronality.symbolic_transducer import encode_bytes, decode_bytes, encode_text, decode_text, visual_tokens
+from symbolic_transducer import encode_bytes, decode_bytes, encode_text, decode_text, visual_tokens
 
 class SymbolicTransducerTests(unittest.TestCase):
     def test_binary_round_trip(self):
