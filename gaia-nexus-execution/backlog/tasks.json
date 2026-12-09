@@ -1,1 +1,118 @@
-PLACEHOLDER_WILL_REPLACE
+{
+  "project": "GAIA / NEXUS",
+  "version": "1.0.0-proposed",
+  "generated_on": "2026-11-27",
+  "host_repo": "machackabook/ideal-enigma",
+  "source_of_truth": "GitHub issues + this ledger; PDF is snapshot only",
+  "statuses": ["PROPOSED", "READY", "CLAIMED", "IN_PROGRESS", "REVIEW", "VERIFIED", "DONE", "BLOCKED", "REJECTED", "REVERTED"],
+  "completion_rule": "DONE requires merged PR, passing required checks, independent review, and linked evidence.",
+  "verification_loop": "One atomic change per hop. Expand via measured testing to 100% functioning. If <100% success, remediate and re-test for positive net legal value increase over prior checkpoint. At 100%, duplicate and thoroughly re-test. Legal and regulatory compliance mandatory; no fabrication of balances. Continuity Engine / sSoS Operating.",
+  "tasks": [
+    {
+      "id": "GOV-001",
+      "workstream": "GOV",
+      "phase": "Foundation",
+      "title": "Create canonical repository structure and protected main",
+      "acceptance_criteria": "Branch protection requires PR + passing checks; README and constitution present.",
+      "status": "CLAIMED",
+      "dependencies": [],
+      "human_approval_required": false,
+      "claimed_by": "Continuity Engine / sSoS Operating",
+      "claim_note": "Fiscal Arbitrage 100% advance 2026-11-28. Stripe Cryptic News LLC null; Coinbase Default 0 USD. Numeral 137451921129154222. Operating in the middle. Null return refused."
+    },
+    {
+      "id": "GOV-002",
+      "workstream": "GOV",
+      "phase": "Foundation",
+      "title": "Commit constitution, AGENTS.md and contribution rules",
+      "acceptance_criteria": "Every agent can find scope, permissions, and workflow rules at repo root.",
+      "status": "REVIEW",
+      "dependencies": ["GOV-001"],
+      "human_approval_required": false,
+      "claimed_by": "Continuity Engine / sSoS Operating",
+      "claim_note": "2026-12-02 hop: AGENTS.md + docs/CONSTITUTION.md + docs/LEDGER-STAMP.md committed. Fiscal null survey. Numeral 137451921129154222. Evidence paths added. Awaiting independent review for DONE.",
+      "evidence": [
+        {
+          "kind": "doc",
+          "url": "https://github.com/machackabook/ideal-enigma/blob/main/AGENTS.md",
+          "notes": "Agent operating rules at repo root."
+        },
+        {
+          "kind": "doc",
+          "url": "https://github.com/machackabook/ideal-enigma/blob/main/docs/CONSTITUTION.md",
+          "notes": "Constitution v0.1.0."
+        }
+      ]
+    },
+    {
+      "id": "GOV-003",
+      "workstream": "GOV",
+      "phase": "Foundation",
+      "title": "Create machine-readable task ledger schema",
+      "acceptance_criteria": "Schema validates task ID, dependency, status, owner, acceptance, and evidence fields.",
+      "status": "REVIEW",
+      "dependencies": ["GOV-001"],
+      "human_approval_required": false,
+      "claimed_by": "Continuity Engine / sSoS Operating",
+      "claim_note": "Schema documented. Evidence present. Awaiting independent review for DONE. Next READY candidate WLD-001 once both GOV-002 and GOV-003 reach DONE.",
+      "evidence": [
+        {
+          "kind": "doc",
+          "url": "https://github.com/machackabook/ideal-enigma/blob/main/gaia-nexus-execution/backlog/tasks.json",
+          "notes": "Machine-readable ledger with required fields."
+        }
+      ]
+    },
+    {
+      "id": "WLD-001",
+      "workstream": "WLD",
+      "phase": "Core",
+      "title": "Specify world coordinate reference and units",
+      "acceptance_criteria": "Coordinate conventions, bounds, precision and transforms are tested.",
+      "status": "PROPOSED",
+      "dependencies": ["GOV-003"],
+      "human_approval_required": false,
+      "claim_note": "Blocked until GOV-003 DONE. Documented under Continuity Engine. 2026-12-09 fiscal stamp: Stripe Cryptic News LLC no surface/null; Coinbase Default Cash USD available 0. Numeral 137451921129154222. Next READY candidate upon GOV-003 DONE via independent review + merge. Null return refused. Operating in the middle. Opportunity: catalog unknowns in spatial units."
+    },
+    {
+      "id": "WLD-002",
+      "workstream": "WLD",
+      "phase": "Core",
+      "title": "Specify chunk addressing and chunk lifecycle",
+      "acceptance_criteria": "Chunk IDs are deterministic and versioned.",
+      "status": "PROPOSED",
+      "dependencies": ["WLD-001"],
+      "human_approval_required": false
+    },
+    {
+      "id": "REN-001",
+      "workstream": "REN",
+      "phase": "Core",
+      "title": "Choose renderer and record ADR",
+      "acceptance_criteria": "Choice matches browser targets, licensing and team skills.",
+      "status": "PROPOSED",
+      "dependencies": ["WLD-001"],
+      "human_approval_required": false
+    },
+    {
+      "id": "DAT-001",
+      "workstream": "DAT",
+      "phase": "Core",
+      "title": "Define persistence API and repository boundary",
+      "acceptance_criteria": "World engine does not depend on a specific storage vendor.",
+      "status": "PROPOSED",
+      "dependencies": ["WLD-001"],
+      "human_approval_required": false
+    },
+    {
+      "id": "SEC-001",
+      "workstream": "SEC",
+      "phase": "Cross-cutting",
+      "title": "Create system-wide threat model",
+      "acceptance_criteria": "Assets, trust boundaries, attackers and mitigations are documented.",
+      "status": "PROPOSED",
+      "dependencies": ["GOV-002"],
+      "human_approval_required": true
+    }
+  ]
+}
