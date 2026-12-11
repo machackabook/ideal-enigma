@@ -60,5 +60,5 @@ The branch artifacts are proposals until their PRs are reviewed and merged. No l
 - CRYPTIC USB gateway and Cloudflare mesh agent: https://github.com/Azazeleous/CRYPTIC/pull/71
 - NEXUS Core mTLS provider: https://github.com/machackabook/Nexus_Core/pull/11
 - Golden Atlas independent receipt adapter: https://github.com/Azazeleous/The-Golden-Atlas-Forge/pull/7
-- Public read-only status surface: https://github.com/machackabook/Cryptic/pull/24
+- Public read-only status surface: https://github.com/machackabook/Cryptic/pull/34
 - NEXUS federation contract: https://github.com/machackabook/NEXUS/pull/15
