@@ -53,3 +53,12 @@ The connected Cloudflare account inventory was read-only. Existing Workers and d
 - GAIA public pages are presentation and hyperlink surfaces only. They must never expose raw USB, pool credentials, device private keys or unauthenticated mining control.
 
 The branch artifacts are proposals until their PRs are reviewed and merged. No live Worker, route, tunnel, R2 lock policy, or mining device was changed by this audit.
+
+
+## Source-level integration PRs
+
+- CRYPTIC USB gateway and Cloudflare mesh agent: https://github.com/Azazeleous/CRYPTIC/pull/71
+- NEXUS Core mTLS provider: https://github.com/machackabook/Nexus_Core/pull/11
+- Golden Atlas independent receipt adapter: https://github.com/Azazeleous/The-Golden-Atlas-Forge/pull/7
+- Public read-only status surface: https://github.com/machackabook/Cryptic/pull/24
+- NEXUS federation contract: https://github.com/machackabook/NEXUS/pull/15
