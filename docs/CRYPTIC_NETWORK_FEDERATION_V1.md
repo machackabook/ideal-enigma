@@ -61,6 +61,11 @@ The branch artifacts are proposals until their PRs are reviewed and merged. No l
 - Public read-only status surface: https://github.com/machackabook/Cryptic/pull/34
 - NEXUS federation contract: https://github.com/machackabook/NEXUS/pull/15
 - **GAIA OMNIMESH runtime (nBits, EvolutionThread, GPU provider discovery, mTLS receipt transport, Quine manifest):** https://github.com/machackabook/Cryptic/pull/35
+- NEXUS scheduler/runtime registry contract: https://github.com/machackabook/NEXUS/pull/16
+- Sentinel append-only receipt contract: https://github.com/machackabook/NEXUS-SENTINEL-LEDGER/pull/8
+- ADAM proof-gate integration contract: https://github.com/machackabook/Project-NexusCryptic/pull/16
+- GAIA factory composition registry: https://github.com/machackabook/Gaia-The-Nexus-Generation/pull/16
+- Existing NEXUS Core USB/mTLS provider work remains separately reviewable: https://github.com/machackabook/Nexus_Core/pull/11
 
 ## Dynamic integration contract
 
