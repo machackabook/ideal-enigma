@@ -127,6 +127,43 @@ For mining integrations, preserve the separate states `WORK_VERIFIED`, `POOL_ACC
 6. Retries must be idempotent; duplicate event IDs cannot cause duplicate side effects.
 7. No public unauthenticated control endpoint and no direct exposure of USB, Stratum credentials or device private keys.
 
+## 5A. Audio mesh interoperability profile
+
+Audio is a first-class media plane, deliberately separated from the control/event plane. The federation coordinates audio sessions; it does not proxy raw media through the append-only ledger or ordinary JSON event bus.
+
+### Provider boundary
+- Treat Muse.ai as an external provider adapter, not as the federation's identity authority, event broker, or source of truth.
+- Integrate only through an officially documented, account-authorized API, SDK, connector, embed, or signaling interface that the provider actually supports.
+- Do not depend on undocumented browser endpoints, copied session cookies, reverse-engineered private protocols, or credential scraping.
+- Keep the adapter provider-neutral so another provider or self-hosted WebRTC service can be substituted without changing core contracts.
+- The adapter declares supported capabilities at runtime: session create/join/leave, signaling, media transport, codec negotiation, recording, transcription, webhooks, and health telemetry. Unsupported capabilities remain unavailable; never infer them.
+
+### Audio session contract
+Control-plane audio events carry bounded metadata only: schema/version, event and correlation IDs, issuer and enrolled node/service identity, room/session reference, authorized audience, lifecycle state, issue/expiry times, idempotency key, consent/purpose reference, policy decision reference, provider adapter version, capability-negotiation result, and optional media-quality summary/evidence digest.
+
+Never place raw audio, bearer tokens, provider cookies, private keys, or full transcripts in the federation event journal. Media payloads travel only over the provider's supported media path. Recording or transcription requires explicit purpose-bound consent plus retention, access, export and deletion policy.
+
+### Transport and quality
+- Prefer provider-supported WebRTC for interactive sessions when available; require DTLS-SRTP, explicit room membership, signaling authorization and a documented TURN fallback policy.
+- If the provider uses another documented transport, isolate it behind the adapter and record its security properties before enabling it.
+- Keep media and control traffic separate. Vascular transport carries lifecycle, routing intent, health summaries and receipts—not continuous audio frames.
+- Measure operational metadata by default: setup time, RTT, jitter, packet loss, bitrate, codec, sample rate, reconnects, queue depth and stream state. Never capture audio content for telemetry.
+- Apply bounded buffering, backpressure, per-session quotas, reconnect limits and graceful degradation. Media failure must not block the core event mesh.
+- Feed degradation into lymphatic health. Quarantine an adapter or route only through an auditable policy decision, preserving original evidence.
+
+### Transcription and derived artifacts
+Speech-to-text, diarization, captions, summaries and searchable transcripts are separate opt-in capabilities, not implicit side effects of joining an audio session. Treat speaker labels and transcripts as potentially sensitive. Store derived artifacts by content digest with source/session provenance, access controls and explicit retention. A transcript receipt proves processing of a named artifact; it does not prove transcript accuracy.
+
+### Audio acceptance evidence
+- Muse.ai's official integration surface and account permissions are documented and pinned.
+- Capability negotiation rejects unsupported operations and fails closed on missing authorization.
+- Session create/join/leave and reconnect lifecycle events are correlated and idempotent.
+- Unauthorized room access, replayed events, expired grants and malformed metadata are rejected.
+- Quality telemetry is bounded and contains no raw audio or secrets.
+- Live interoperability is verified against an authorized provider account and an independent endpoint before any production claim.
+- Recording/transcription demonstrates consent, retention, deletion and provenance controls.
+- Audio-plane failure does not impair core event delivery or evidence journaling.
+
 ## 6. Lymphatic integrity and recovery requirements
 
 - Collect bounded heartbeat and health observations from enrolled services.
