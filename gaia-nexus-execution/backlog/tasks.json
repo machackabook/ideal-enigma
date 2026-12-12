@@ -403,6 +403,25 @@
         "REC-001"
       ],
       "human_approval_required": false
+    },
+    {
+      "id": "FED-001",
+      "workstream": "FED",
+      "phase": "Cross-cutting Foundation",
+      "title": "Federated Runtime, Vascular Transport & Lymphatic Health Fabric",
+      "acceptance_criteria": "Versioned repository/node/service/capability contracts; signed bounded event envelopes; authenticated and replay-safe transport; durable verifiable receipts; read-only discovery; health/quarantine/recovery interfaces; ADAM and Golden Atlas provenance integration; adversarial, interoperability and recovery tests; passing CI, independent review and linked evidence.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "GOV-002",
+        "GOV-003"
+      ],
+      "human_approval_required": true,
+      "owner": null,
+      "evidence": [
+        "https://github.com/machackabook/ideal-enigma/issues/13",
+        "https://github.com/machackabook/ideal-enigma/blob/task/FED-001-federated-runtime-v2/docs/FEDERATED_RUNTIME_V1_PROPOSAL.md"
+      ],
+      "issue": "https://github.com/machackabook/ideal-enigma/issues/13"
     }
   ]
 }
