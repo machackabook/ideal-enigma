@@ -33,18 +33,17 @@ Security: USB access stays on the physically attached host. LAN API uses TLS cli
 
 Activation gaps: physical miner model/VID/PID/chipset and firmware; reviewed vendor driver; LAN certificates and enrolled identities; pool job provider; Bitcoin node RPC; Cloudflare resource bindings/policies; storage read-back evidence; Unity package build and device test. These are deployment inputs, not assumptions.
 
-
 ## Golden Atlas integration
 
 - Governed discovery, Oracle scoring, canonical commitments and append-only provenance: Azazeleous/The-Golden-Atlas-Forge.
-- Its new USB mining adapter independently recomputes the exact 80-byte header SHA256d and records a source-level evidence event; it deliberately does not certify physical hardware, pool acceptance, or chain confirmation.
+- Its USB mining adapter independently recomputes the exact 80-byte header SHA256d and records a source-level evidence event; it deliberately does not certify physical hardware, pool acceptance, or chain confirmation.
 - The Golden Atlas Forge retains its own release, tests, ledger and PR. NEXUS references its immutable commits and receipt hashes rather than copying its internals.
 
 ## Cloudflare live-state audit — 2026-12-11
 
 The connected Cloudflare account inventory was read-only. Existing Workers and databases are present, but the mining fleet is not yet live:
 
-- cryptic-sos-mesh has an existing D1 job queue and authenticated agent protocol. Its deployed action allowlist is currently limited to nexus.health, nexus.echo and sos.mesh.status. The deployed settings lack the AGENT_HMAC_SECRET referenced by its agent-auth code, and no R2 receipt binding is deployed. The source branch adds a gated mining action and content-addressed R2 receipt archiving, but is not deployed.
+- cryptic-sos-mesh has an existing D1 job queue and authenticated agent protocol. Its deployed action allowlist is currently limited to nexus.health, nexus.echo and sos.mesh.status. The deployed settings lack the AGENT_HMAC_SECRET referenced by its agent-auth code, and no R2 receipt binding is deployed. The deployed Worker has not been updated by this PR.
 - cryptic-miner-telemetry currently has no telemetry samples.
 - nexus-penguin-relay-v1 currently has no enrolled devices or queued messages and declares execution disabled; it is not treated as a miner controller.
 - The existing cryptics R2 bucket has no objects and no object-lock rules. It is not WORM storage.
@@ -54,7 +53,6 @@ The connected Cloudflare account inventory was read-only. Existing Workers and d
 
 The branch artifacts are proposals until their PRs are reviewed and merged. No live Worker, route, tunnel, R2 lock policy, or mining device was changed by this audit.
 
-
 ## Source-level integration PRs
 
 - CRYPTIC USB gateway and Cloudflare mesh agent: https://github.com/Azazeleous/CRYPTIC/pull/71
@@ -62,3 +60,15 @@ The branch artifacts are proposals until their PRs are reviewed and merged. No l
 - Golden Atlas independent receipt adapter: https://github.com/Azazeleous/The-Golden-Atlas-Forge/pull/7
 - Public read-only status surface: https://github.com/machackabook/Cryptic/pull/34
 - NEXUS federation contract: https://github.com/machackabook/NEXUS/pull/15
+- **GAIA OMNIMESH runtime (nBits, EvolutionThread, GPU provider discovery, mTLS receipt transport, Quine manifest):** https://github.com/machackabook/Cryptic/pull/35
+
+## Dynamic integration contract
+
+The runtime is exposed as a versioned Python package surface in Cryptic:
+- `compute.omnimesh_runtime.compact_to_target` / `verify_header_pow`
+- `compute.omnimesh_runtime.GPUComputeProvider` (entry-point group: `gaia.omnimesh.gpu`)
+- `compute.omnimesh_runtime.EvolutionThread`
+- `compute.omnimesh_runtime.OmniMeshTransport`
+- `compute.omnimesh_runtime.build_quine_manifest` / `verify_quine_manifest`
+
+Downstream repositories should consume pinned releases or reviewed immutable commits, not copy files or track a moving branch. Each adapter remains independently versioned and permission-scoped. Integration status advances only when source, CI, deployment, and independent evidence are available.
