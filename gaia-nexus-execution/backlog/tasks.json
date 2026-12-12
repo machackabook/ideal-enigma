@@ -421,7 +421,8 @@
         "https://github.com/machackabook/ideal-enigma/issues/13",
         "https://github.com/machackabook/ideal-enigma/blob/task/FED-001-federated-runtime-v2/docs/FEDERATED_RUNTIME_V1_PROPOSAL.md"
       ],
-      "issue": "https://github.com/machackabook/ideal-enigma/issues/13"
+      "issue": "https://github.com/machackabook/ideal-enigma/issues/13",
+      "pull_request": "https://github.com/machackabook/ideal-enigma/pull/15"
     }
   ]
 }
