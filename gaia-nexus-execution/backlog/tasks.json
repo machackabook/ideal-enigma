@@ -1,7 +1,7 @@
 {
   "project": "GAIA / NEXUS",
-  "version": "1.0.0-proposed",
-  "generated_on": "2026-11-27",
+  "version": "1.0.1-proposed",
+  "generated_on": "2026-12-12",
   "host_repo": "machackabook/ideal-enigma",
   "source_of_truth": "GitHub issues + this ledger; PDF is snapshot only",
   "statuses": [
@@ -409,7 +409,7 @@
       "workstream": "FED",
       "phase": "Cross-cutting Foundation",
       "title": "Federated Runtime, Vascular Transport & Lymphatic Health Fabric",
-      "acceptance_criteria": "Versioned repository/node/service/capability contracts; signed bounded event envelopes; authenticated and replay-safe transport; durable verifiable receipts; read-only discovery; health/quarantine/recovery interfaces; ADAM and Golden Atlas provenance integration; adversarial, interoperability and recovery tests; passing CI, independent review and linked evidence.",
+      "acceptance_criteria": "Versioned repository/node/service/capability contracts; signed bounded event envelopes; authenticated and replay-safe transport; durable verifiable receipts; read-only discovery; health/quarantine/recovery interfaces; ADAM and Golden Atlas provenance integration; adversarial, interoperability and recovery tests; passing CI, independent review and linked evidence. Audio-plane session contracts, provider capability negotiation, consent/retention boundaries, bounded quality telemetry, and failure-isolated provider adapter.",
       "status": "PROPOSED",
       "dependencies": [
         "GOV-002",
@@ -422,6 +422,25 @@
         "https://github.com/machackabook/ideal-enigma/blob/task/FED-001-federated-runtime-v2/docs/FEDERATED_RUNTIME_V1_PROPOSAL.md"
       ],
       "issue": "https://github.com/machackabook/ideal-enigma/issues/13",
+      "pull_request": "https://github.com/machackabook/ideal-enigma/pull/15"
+    },
+    {
+      "id": "AUD-001",
+      "workstream": "AUD",
+      "phase": "Federated Media",
+      "title": "Integrate Muse.ai through a provider-neutral audio mesh adapter",
+      "acceptance_criteria": "Document and pin Muse.ai's officially supported integration surface; implement capability negotiation and consent-scoped session lifecycle adapter; keep media separate from control events and evidence journal; enforce room authorization, idempotency, bounded quality telemetry, retention controls, and fail-closed behavior; prove live interoperability with an authorized account and independent endpoint; passing adversarial, recovery and CI tests with independent review.",
+      "status": "PROPOSED",
+      "dependencies": [
+        "FED-001",
+        "RTC-001"
+      ],
+      "human_approval_required": true,
+      "owner": null,
+      "evidence": [
+        "https://github.com/machackabook/ideal-enigma/pull/15"
+      ],
+      "issue": null,
       "pull_request": "https://github.com/machackabook/ideal-enigma/pull/15"
     }
   ]
