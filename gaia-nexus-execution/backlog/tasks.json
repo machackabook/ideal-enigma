@@ -438,9 +438,10 @@
       "human_approval_required": true,
       "owner": null,
       "evidence": [
-        "https://github.com/machackabook/ideal-enigma/pull/15"
+        "https://github.com/machackabook/ideal-enigma/pull/15",
+        "https://github.com/machackabook/ideal-enigma/issues/16"
       ],
-      "issue": null,
+      "issue": "https://github.com/machackabook/ideal-enigma/issues/16",
       "pull_request": "https://github.com/machackabook/ideal-enigma/pull/15"
     }
   ]
