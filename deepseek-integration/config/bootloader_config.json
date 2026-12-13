@@ -1,0 +1,49 @@
+{
+  "_comment": "Copyright: The Architect / Nexus / Cryptic News LLC / Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia / ID: 137451921129154222|040592|433855274 / \u00a9 2026 The Architect / Cryptic News LLC. All Rights Reserved.",
+  "format": "opencore-shaped-metadata-only",
+  "note": "Configuration shape only. No bootloader is installed or modified by this package. Quantum extensions are descriptive metadata, not firmware features.",
+  "Misc": {
+    "Boot": {
+      "Timeout": 5,
+      "ShowPicker": true,
+      "HideAuxiliary": true
+    },
+    "Security": {
+      "Vault": "Optional",
+      "ScanPolicy": 0,
+      "SecureBootModel": "Default",
+      "DmgLoading": "Signed"
+    }
+  },
+  "NVRAM": {
+    "Add": {
+      "7C436110-AB2A-4BBB-A880-FE41995C9F82": {
+        "boot-args": "-v keepsyms=1"
+      }
+    }
+  },
+  "UEFI": {
+    "Drivers": [],
+    "Quirks": {
+      "ReleaseUsbOwnership": true
+    }
+  },
+  "Kernel": {
+    "Add": [],
+    "Quirks": {
+      "AppleXcpmCfgLock": false
+    }
+  },
+  "QuantumExtensions": {
+    "status": "METADATA_ONLY",
+    "resonance_profile": "gaia-harmonic",
+    "oracle_clock": {
+      "phase_coordinate": "theta_oracle",
+      "persistence": "append-only"
+    },
+    "sparse_bundle": {
+      "verify_before_activate": true,
+      "hash": "sha256"
+    }
+  }
+}

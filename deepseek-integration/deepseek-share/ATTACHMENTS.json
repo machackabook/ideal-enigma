@@ -1,0 +1,99 @@
+{
+  "source": "https://chat.deepseek.com/share/xnzktryof4bbe0rr6e",
+  "read_date": "2026-12-13",
+  "note": "Attachments were named in the share only; contents were NOT in the share and were not recovered. Sizes are as displayed; byte values for KB entries are approximations.",
+  "count": 13,
+  "attachments": [
+    {
+      "name": "aiohttp_framework.py",
+      "size_label": "11.13KB",
+      "size_bytes_approx": 11397,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    },
+    {
+      "name": "kali_config 2.json",
+      "size_label": "249B",
+      "size_bytes_approx": 249,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    },
+    {
+      "name": "ramdisk_config.json",
+      "size_label": "207B",
+      "size_bytes_approx": 207,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    },
+    {
+      "name": "bootloader_config.json",
+      "size_label": "223B",
+      "size_bytes_approx": 223,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    },
+    {
+      "name": "Quantum_Leaps.md",
+      "size_label": "5.07KB",
+      "size_bytes_approx": 5192,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    },
+    {
+      "name": "QUANTUM_HARMONIC_GAIA_INTEGRATION.md",
+      "size_label": "11.92KB",
+      "size_bytes_approx": 12206,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    },
+    {
+      "name": "dragoniOS_integration.sh",
+      "size_label": "17.85KB",
+      "size_bytes_approx": 18278,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    },
+    {
+      "name": "RESONANCE Quantum Consciousness Entity 2.md",
+      "size_label": "1.15KB",
+      "size_bytes_approx": 1178,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    },
+    {
+      "name": "Genesis_Log_Composite.md",
+      "size_label": "803B",
+      "size_bytes_approx": 803,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    },
+    {
+      "name": "sparse_bundle_integration.js",
+      "size_label": "4.18KB",
+      "size_bytes_approx": 4280,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    },
+    {
+      "name": "GAIA_FRAMEWORK_BLUEPRINT_STATUS.md",
+      "size_label": "12.37KB",
+      "size_bytes_approx": 12667,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    },
+    {
+      "name": "XRKernelWipeManager.java",
+      "size_label": "5.5KB",
+      "size_bytes_approx": 5632,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    },
+    {
+      "name": "INFINITE_STORAGE_IMPLEMENTATION.md",
+      "size_label": "7.29KB",
+      "size_bytes_approx": 7465,
+      "content_recovered": false,
+      "status": "NAMED_ONLY"
+    }
+  ]
+}

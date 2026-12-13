@@ -1,0 +1,6 @@
+# backup
+<!-- Copyright: The Architect / Nexus / Cryptic News LLC / Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia / ID: 137451921129154222|040592|433855274 / © 2026 The Architect / Cryptic News LLC. All Rights Reserved. -->
+
+Expected contents: Backup manifests and restore procedures (hashes only).
+
+Status: PLACEHOLDER — store manifests/hashes here, never raw secrets or wallet material.
