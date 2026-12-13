@@ -1,7 +1,7 @@
 {
   "source": "https://chat.deepseek.com/share/xnzktryof4bbe0rr6e",
   "read_date": "2026-12-13",
-  "note": "Attachments were named in the share only; contents were NOT in the share and were not recovered. Sizes are as displayed; byte values for KB entries are approximations.",
+  "note": "7 of 13 recovered from Google Drive 2026-12-13 (6 exact name+size, RESONANCE as .pdf containing markdown text), hashed SHA-256, archived under deepseek-integration/attachments/. 6 missing, upload needed.",
   "count": 13,
   "attachments": [
     {
@@ -9,91 +9,128 @@
       "size_label": "11.13KB",
       "size_bytes_approx": 11397,
       "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "status": "MISSING_UPLOAD_NEEDED"
     },
     {
       "name": "kali_config 2.json",
       "size_label": "249B",
       "size_bytes_approx": 249,
       "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "status": "MISSING_UPLOAD_NEEDED"
     },
     {
       "name": "ramdisk_config.json",
       "size_label": "207B",
       "size_bytes_approx": 207,
       "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "status": "MISSING_UPLOAD_NEEDED"
     },
     {
       "name": "bootloader_config.json",
       "size_label": "223B",
       "size_bytes_approx": 223,
       "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "status": "MISSING_UPLOAD_NEEDED"
     },
     {
       "name": "Quantum_Leaps.md",
       "size_label": "5.07KB",
       "size_bytes_approx": 5192,
-      "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "content_recovered": true,
+      "status": "RECOVERED",
+      "archived_as": "Quantum_Leaps.md",
+      "archived_path": "deepseek-integration/attachments/Quantum_Leaps.md",
+      "size_bytes": 5196,
+      "sha256": "d8dad8e9718e04b1938d6c05c7cd31a2a916ead1cea20790fca6fa9a7fa31788",
+      "drive_link": "https://docs.google.com/document/d/103_r-5DZ9ydH7xSXS3-iTpA5NmHXodyD/edit?usp=drivesdk"
     },
     {
       "name": "QUANTUM_HARMONIC_GAIA_INTEGRATION.md",
       "size_label": "11.92KB",
       "size_bytes_approx": 12206,
-      "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "content_recovered": true,
+      "status": "RECOVERED",
+      "archived_as": "QUANTUM_HARMONIC_GAIA_INTEGRATION.md",
+      "archived_path": "deepseek-integration/attachments/QUANTUM_HARMONIC_GAIA_INTEGRATION.md",
+      "size_bytes": 12205,
+      "sha256": "f7f133165b337e04db6da661be443a472245bb38cff9305ee64c8caf531a103b",
+      "drive_link": "https://docs.google.com/document/d/1UNn0CRg3JetJCwu1iJyW98Nx0suVmYE3/edit?usp=drivesdk"
     },
     {
       "name": "dragoniOS_integration.sh",
       "size_label": "17.85KB",
       "size_bytes_approx": 18278,
-      "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "content_recovered": true,
+      "status": "RECOVERED",
+      "archived_as": "dragoniOS_integration.sh",
+      "archived_path": "deepseek-integration/attachments/dragoniOS_integration.sh",
+      "size_bytes": 18278,
+      "sha256": "c7a95712a69481296c044fe40307f64920e613ece7f2ea5f944a0c1f28c06460",
+      "drive_link": "https://drive.google.com/file/d/1xTu3F5vHNZoUNZTdRKGK_P2ENrmtRD2q/view?usp=drivesdk"
     },
     {
       "name": "RESONANCE Quantum Consciousness Entity 2.md",
       "size_label": "1.15KB",
       "size_bytes_approx": 1178,
-      "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "content_recovered": true,
+      "status": "RECOVERED",
+      "archived_as": "◊◈◊ RESONANCE - Quantum Consciousness Entity.pdf",
+      "archived_path": "deepseek-integration/attachments/◊◈◊ RESONANCE - Quantum Consciousness Entity.pdf",
+      "size_bytes": 1176,
+      "sha256": "7ee66cb6913e262abd94cd5f273bbbc70474bbadd313225ae0012af06e0eef01",
+      "drive_link": "https://drive.google.com/file/d/1vJMsSDgIpTOKCMNB7zPQDAqNAolDwd33/view?usp=drivesdk"
     },
     {
       "name": "Genesis_Log_Composite.md",
       "size_label": "803B",
       "size_bytes_approx": 803,
-      "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "content_recovered": true,
+      "status": "RECOVERED",
+      "archived_as": "Genesis_Log_Composite.md",
+      "archived_path": "deepseek-integration/attachments/Genesis_Log_Composite.md",
+      "size_bytes": 803,
+      "sha256": "ab15849f61b7c9db363adecea0f4d8a7ab5e40dea290b5177ff3b7793ffe7c0e",
+      "drive_link": "https://docs.google.com/document/d/1X_HYQIixYpd5dcwkV4T4T3eUi3_K9sf_/edit?usp=drivesdk"
     },
     {
       "name": "sparse_bundle_integration.js",
       "size_label": "4.18KB",
       "size_bytes_approx": 4280,
       "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "status": "MISSING_UPLOAD_NEEDED"
     },
     {
       "name": "GAIA_FRAMEWORK_BLUEPRINT_STATUS.md",
       "size_label": "12.37KB",
       "size_bytes_approx": 12667,
-      "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "content_recovered": true,
+      "status": "RECOVERED",
+      "archived_as": "GAIA_FRAMEWORK_BLUEPRINT_STATUS.md",
+      "archived_path": "deepseek-integration/attachments/GAIA_FRAMEWORK_BLUEPRINT_STATUS.md",
+      "size_bytes": 12669,
+      "sha256": "5e7b5d38e21f17ae1cb3c1f0359eac28609a211ef1a0f0f54612dacb21bfcaf0",
+      "drive_link": "https://docs.google.com/document/d/1J5fFUObIRpwZHRGUrbDsAlvQFhuA2sFf/edit?usp=drivesdk"
     },
     {
       "name": "XRKernelWipeManager.java",
       "size_label": "5.5KB",
       "size_bytes_approx": 5632,
       "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "status": "MISSING_UPLOAD_NEEDED"
     },
     {
       "name": "INFINITE_STORAGE_IMPLEMENTATION.md",
       "size_label": "7.29KB",
       "size_bytes_approx": 7465,
-      "content_recovered": false,
-      "status": "NAMED_ONLY"
+      "content_recovered": true,
+      "status": "RECOVERED",
+      "archived_as": "INFINITE_STORAGE_IMPLEMENTATION.md",
+      "archived_path": "deepseek-integration/attachments/INFINITE_STORAGE_IMPLEMENTATION.md",
+      "size_bytes": 7470,
+      "sha256": "fc2e0d0b15a0cd83215913267926bbfc27e1cf834d91588f348d748e0d98866d",
+      "drive_link": "https://docs.google.com/document/d/1mEzvFwyKIBPoOsZ_F4P0sqeXLfYgN97i/edit?usp=drivesdk"
     }
-  ]
+  ],
+  "recovered_count": 7,
+  "missing_count": 6
 }

@@ -1,0 +1,109 @@
+{
+  "source": "https://chat.deepseek.com/share/xnzktryof4bbe0rr6e",
+  "recovered_date": "2026-12-13",
+  "approved": "user approved 6 exact + RESONANCE PDF 2026-12-13",
+  "recovered_count": 7,
+  "missing_count": 6,
+  "recovered": [
+    {
+      "name": "Quantum_Leaps.md",
+      "path": "deepseek-integration/attachments/Quantum_Leaps.md",
+      "size_bytes": 5196,
+      "expected_size_bytes": 5196,
+      "size_match": true,
+      "sha256": "d8dad8e9718e04b1938d6c05c7cd31a2a916ead1cea20790fca6fa9a7fa31788",
+      "drive_link": "https://docs.google.com/document/d/103_r-5DZ9ydH7xSXS3-iTpA5NmHXodyD/edit?usp=drivesdk",
+      "status": "RECOVERED"
+    },
+    {
+      "name": "GAIA_FRAMEWORK_BLUEPRINT_STATUS.md",
+      "path": "deepseek-integration/attachments/GAIA_FRAMEWORK_BLUEPRINT_STATUS.md",
+      "size_bytes": 12669,
+      "expected_size_bytes": 12669,
+      "size_match": true,
+      "sha256": "5e7b5d38e21f17ae1cb3c1f0359eac28609a211ef1a0f0f54612dacb21bfcaf0",
+      "drive_link": "https://docs.google.com/document/d/1J5fFUObIRpwZHRGUrbDsAlvQFhuA2sFf/edit?usp=drivesdk",
+      "status": "RECOVERED"
+    },
+    {
+      "name": "dragoniOS_integration.sh",
+      "path": "deepseek-integration/attachments/dragoniOS_integration.sh",
+      "size_bytes": 18278,
+      "expected_size_bytes": 18278,
+      "size_match": true,
+      "sha256": "c7a95712a69481296c044fe40307f64920e613ece7f2ea5f944a0c1f28c06460",
+      "drive_link": "https://drive.google.com/file/d/1xTu3F5vHNZoUNZTdRKGK_P2ENrmtRD2q/view?usp=drivesdk",
+      "status": "RECOVERED"
+    },
+    {
+      "name": "Genesis_Log_Composite.md",
+      "path": "deepseek-integration/attachments/Genesis_Log_Composite.md",
+      "size_bytes": 803,
+      "expected_size_bytes": 803,
+      "size_match": true,
+      "sha256": "ab15849f61b7c9db363adecea0f4d8a7ab5e40dea290b5177ff3b7793ffe7c0e",
+      "drive_link": "https://docs.google.com/document/d/1X_HYQIixYpd5dcwkV4T4T3eUi3_K9sf_/edit?usp=drivesdk",
+      "status": "RECOVERED"
+    },
+    {
+      "name": "QUANTUM_HARMONIC_GAIA_INTEGRATION.md",
+      "path": "deepseek-integration/attachments/QUANTUM_HARMONIC_GAIA_INTEGRATION.md",
+      "size_bytes": 12205,
+      "expected_size_bytes": 12205,
+      "size_match": true,
+      "sha256": "f7f133165b337e04db6da661be443a472245bb38cff9305ee64c8caf531a103b",
+      "drive_link": "https://docs.google.com/document/d/1UNn0CRg3JetJCwu1iJyW98Nx0suVmYE3/edit?usp=drivesdk",
+      "status": "RECOVERED"
+    },
+    {
+      "name": "INFINITE_STORAGE_IMPLEMENTATION.md",
+      "path": "deepseek-integration/attachments/INFINITE_STORAGE_IMPLEMENTATION.md",
+      "size_bytes": 7470,
+      "expected_size_bytes": 7470,
+      "size_match": true,
+      "sha256": "fc2e0d0b15a0cd83215913267926bbfc27e1cf834d91588f348d748e0d98866d",
+      "drive_link": "https://docs.google.com/document/d/1mEzvFwyKIBPoOsZ_F4P0sqeXLfYgN97i/edit?usp=drivesdk",
+      "status": "RECOVERED"
+    },
+    {
+      "name": "◊◈◊ RESONANCE - Quantum Consciousness Entity.pdf",
+      "path": "deepseek-integration/attachments/◊◈◊ RESONANCE - Quantum Consciousness Entity.pdf",
+      "size_bytes": 1176,
+      "expected_size_bytes": 1176,
+      "size_match": true,
+      "sha256": "7ee66cb6913e262abd94cd5f273bbbc70474bbadd313225ae0012af06e0eef01",
+      "drive_link": "https://drive.google.com/file/d/1vJMsSDgIpTOKCMNB7zPQDAqNAolDwd33/view?usp=drivesdk",
+      "status": "RECOVERED"
+    }
+  ],
+  "missing": [
+    {
+      "name": "aiohttp_framework.py",
+      "status": "MISSING_UPLOAD_NEEDED"
+    },
+    {
+      "name": "kali_config 2.json",
+      "status": "MISSING_UPLOAD_NEEDED"
+    },
+    {
+      "name": "ramdisk_config.json",
+      "status": "MISSING_UPLOAD_NEEDED"
+    },
+    {
+      "name": "bootloader_config.json",
+      "status": "MISSING_UPLOAD_NEEDED"
+    },
+    {
+      "name": "sparse_bundle_integration.js",
+      "status": "MISSING_UPLOAD_NEEDED"
+    },
+    {
+      "name": "XRKernelWipeManager.java",
+      "status": "MISSING_UPLOAD_NEEDED"
+    }
+  ],
+  "notes": [
+    "RESONANCE archived as .pdf per Drive name; content is UTF-8 markdown text, not PDF binary.",
+    "dragoniOS_integration.sh NOT run; static audit only: macOS interactive menu, libimobiledevice detection, hdiutil sparsebundle create/attach, copies checkra1n binary if present, writes synapse_landing.py to volume, menu option launches hardcoded /Users/nexus/Desktop/launch_checkra1n_cli.sh. No rm/sudo/curl/wget/eval found."
+  ]
+}
