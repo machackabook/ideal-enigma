@@ -106,6 +106,22 @@ class OmniVoidContracts(unittest.TestCase):
         self.assertEqual(result[1]["status"], "extracted")
         self.assertEqual((downloads / "two/folder/file.txt").read_text(), "content")
 
+    def test_nested_project_root_is_discovered(self):
+        payload = make_zip({
+            "repo/package.json": json.dumps({"scripts": {"test": "node test.js"}}),
+            "repo/test.js": "console.log('nested')",
+        })
+        manifest = self.engine.absorb_stream(io.BytesIO(payload), len(payload), "nested-project")
+        self.assertEqual(manifest["capabilities"]["npm:test"]["cwd"], "repo")
+
+    def test_dependency_status_lists_scriptures_installers(self):
+        dependencies = self.root / "scriptures" / "dependencies"
+        dependencies.mkdir(parents=True)
+        (dependencies / "install-termux.sh").write_text("plan", encoding="utf-8")
+        status = self.engine.dependency_status(dependencies)
+        self.assertTrue(status["available"])
+        self.assertEqual(status["entries"], ["install-termux.sh"])
+
     def test_dependency_authority_points_to_scriptures(self):
         status = self.engine.dependency_status(self.root / "missing" / "DEPENDENCIES.md")
         self.assertEqual(status["source"], "https://github.com/machackabook/scriptures/tree/main/dependencies")
