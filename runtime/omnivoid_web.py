@@ -115,7 +115,7 @@ class OmniVoidHandler(BaseHTTPRequestHandler):
                 self.send_body(200, result)
                 return
             self.send_body(404, {"error": "Not found"})
-        except OmniVoidError as error:
+        except ValueError as error:
             self.send_body(400, {"error": str(error)[:500]})
         except OSError as error:
             self.send_body(500, {"error": "Storage or transport failure: " + type(error).__name__})
