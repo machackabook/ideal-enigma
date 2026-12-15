@@ -97,7 +97,7 @@ class OmniVoidContracts(unittest.TestCase):
 
     def test_dependency_authority_points_to_scriptures(self):
         status = self.engine.dependency_status(self.root / "missing" / "DEPENDENCIES.md")
-        self.assertEqual(status["authority"], "https://github.com/machackabook/scriptures")
+        self.assertEqual(status["source"], "https://github.com/machackabook/scriptures/tree/main/dependencies")
 
 if __name__ == "__main__":
     unittest.main()
