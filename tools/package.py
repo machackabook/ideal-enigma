@@ -15,7 +15,7 @@ header='''#!/usr/bin/env bash
 # Copyright: The Architect / Nexus / Cryptic News LLC
 # Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia
 uniomni_stage0_main() {
-(
+if (
 set -euo pipefail
 umask 077
 if ! command -v python3 >/dev/null; then
@@ -65,8 +65,11 @@ print('Installed:',release,'\\nCommand:',launcher,'\\nStart:',launcher,'serve',f
 subprocess.run([str(launcher),'cycle'],check=True,stdout=subprocess.DEVNULL)
 if '--serve' in sys.argv: os.execv(str(launcher),[str(launcher),'serve'])
 UNIOMNI_PY
-)
-installer_status=$?
+); then
+  installer_status=0
+else
+  installer_status=$?
+fi
 if false; then
 __UNIOMNI_PAYLOAD__
 '''.replace('PAYLOAD_SHA',h).replace('PAYLOAD_SHORT',h[:12])
