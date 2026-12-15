@@ -1,0 +1,41 @@
+{
+  "repository": "machackabook/ideal-enigma",
+  "component_id": "ideal.enigma.orchestration",
+  "role": "workflow-orchestration-and-proof",
+  "mesh_required": true,
+  "adapter_entrypoint": "ideal_enigma.nexus_adapter:register",
+  "contract": {
+    "id": "nexus.mesh.contract",
+    "version": "104.0.0",
+    "handshake": "nexus.mesh.handshake.v1",
+    "repository": "Azazeleous/CRYPTIC",
+    "ref": "nexus/v104-dependency-mesh",
+    "path": "contracts/nexus-mesh-v104.json"
+  },
+  "dependencies": [
+    "machackabook/NEXUS",
+    "Azazeleous/CRYPTIC",
+    "Azazeleous/OMNI-KERNEL-The-Oracle-Singularity"
+  ],
+  "required_capabilities": [
+    "workflow-orchestration",
+    "proof-gates",
+    "append-only-provenance",
+    "dependency-conformance"
+  ],
+  "external_dependencies": [],
+  "fault_policy": {
+    "isolate_unhealthy_dependency": true,
+    "preserve_last_known_good": true,
+    "circuit_breaker": true,
+    "exponential_backoff": true,
+    "jitter": true,
+    "no_silent_fallback": true
+  },
+  "promotion_gates": [
+    "observe",
+    "propose",
+    "validate",
+    "promote"
+  ]
+}
