@@ -60,6 +60,16 @@ Set `GEMINI_API_KEY` and an available `GEMINI_MODEL` in the server process, then
 
 Import `docs/GAIA_MEMORY_HANDOFF.json` in a compatible MCP client and authenticate there. The optional local **Verify GAIA MCP access** endpoint performs MCP initialize + tools/call using a process-only `GAIA_MEMORY_TOKEN` issued to this client; it does not borrow ChatGPT's connector authorization. No private memory is copied into this repository. A successful connector memory_status was observed during authoring on 2026-10-30; that does not authenticate future installations.
 
+## OmniVoid application absorption and command hub
+
+The OmniVoid subsystem adds a local Absorb Void panel and a unified CLI for safely ingesting ZIP applications, preserving original archives and extracted files as SHA-256-addressed objects, indexing languages and declared capabilities, and routing reviewed capabilities through explicit aliases. Absorption never executes imported code. Execution requires an exact-digest trust record and fresh object verification; this is an explicit execution gate, not an OS sandbox.
+
+Start the local drag-and-drop panel from a checkout:
+
+    python3 tools/omni.py serve --port 6081
+
+CLI entry point: tools/omni.py. Full architecture, commands, limits, and trust model: [docs/OMNIVOID.md](docs/OMNIVOID.md). The dependency authority is the private [machackabook/scriptures](https://github.com/machackabook/scriptures) repository and its platform installers under dependencies/. The core remains Python standard-library-only.
+
 ## Supplied layers and extension boundary
 
 `layers/manifest.json` records all 20 supplied files, exact byte counts, SHA-256 and handling. Thirteen complete requested text layers are preserved (plus the incomplete index placeholder); original archives/PDFs have provenance receipts. The arithmetic HTML has NUL bytes and is quarantined by receipt. Reference shell layers include `--yolo`, destructive sync, mounts, clipboard execution and unbounded daemons; those behaviors are not activated by this bootstrap. The existing HyperTerminal bundle is an upstream source, not a new runtime dependency or a verified full integration.

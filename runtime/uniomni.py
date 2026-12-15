@@ -211,7 +211,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 elif self.path=='/api/memory/status': result=r.memory_status()
                 else: self.send(404,{'error':'Not found'}); return
             self.send(200,result)
-        except Exception as e:
+        except (ValueError, OSError, zipfile.BadZipFile) as e:
             # Provider errors may contain credential-bearing request URLs: never return raw exceptions.
             if isinstance(e,ValueError): self.send(400,{'error':str(e)[:250]})
             else: self.send(502,{'error':'Operation failed: '+type(e).__name__})
@@ -241,7 +241,7 @@ def main():
     elif a.command=='watch':
         while True:
             try: r.cycle()
-            except Exception as e:
+            except (ValueError, OSError, zipfile.BadZipFile) as e:
                 print('Cycle stopped: '+type(e).__name__,file=sys.stderr); raise
             time.sleep(max(30,a.interval))
 if __name__=='__main__': main()

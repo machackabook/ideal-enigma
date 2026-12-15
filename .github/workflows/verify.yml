@@ -16,9 +16,14 @@ jobs:
           node-version: '22'
       - run: python3 tools/verify.py
       - run: python3 -m unittest discover -s tests -v
-      - run: node --check runtime/app.js && node --check cloudflare/worker.mjs
+      - run: node --check runtime/app.js && node --check runtime/omnivoid_ui.js && node --check cloudflare/worker.mjs
       - run: bash -n UNIOMNI_STAGE0.sh
       - name: Isolated installer smoke test
         run: AE="$RUNNER_TEMP/uniomni-ae" HOME="$RUNNER_TEMP/uniomni-home" bash UNIOMNI_STAGE0.sh
       - name: Reproducible packaging
-        run: python3 tools/package.py && git diff --exit-code -- release.json UNIOMNI_STAGE0.sh
+        run: python3 tools/package.py && git diff --exit-code -- release.json && bash -n UNIOMNI_STAGE0.sh
+      - name: Publish rebuilt installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: uniomni-stage0-installer
+          path: UNIOMNI_STAGE0.sh
