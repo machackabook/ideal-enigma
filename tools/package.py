@@ -14,16 +14,21 @@ header='''#!/usr/bin/env bash
 # [SS][TDOC-UNIOMNI-STAGE0-V1.0]
 # Copyright: The Architect / Nexus / Cryptic News LLC
 # Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia
+(
 set -euo pipefail
 umask 077
-command -v python3 >/dev/null || { echo 'Python 3.10+ required (Termux: pkg install python; Debian: apt install python3).'; exit 1; }
+if ! command -v python3 >/dev/null; then
+  echo 'Python 3.10+ required (Termux: pkg install python; Debian: apt install python3).'
+  false
+fi
 SELF="${BASH_SOURCE[0]}"
-exec python3 - "$SELF" "$@" <<'UNIOMNI_PY'
+python3 - "$SELF" "$@" <<'UNIOMNI_PY'
 import base64,gzip,hashlib,io,os,pathlib,shlex,subprocess,sys,tarfile,tempfile
 if sys.version_info < (3,10): sys.exit('Python 3.10+ required')
 os.umask(0o077)
 self=pathlib.Path(sys.argv[1]).resolve()
-payload=base64.b64decode(self.read_text().split('__UNIOMNI_PAYLOAD__\\n',1)[1])
+payload_text=self.read_text().split('__UNIOMNI_PAYLOAD__\\n',1)[1].split('\\n__UNIOMNI_PAYLOAD_END__',1)[0]
+payload=base64.b64decode(payload_text)
 if hashlib.sha256(payload).hexdigest()!='PAYLOAD_SHA': sys.exit('Installer payload integrity failure')
 base=pathlib.Path(os.environ.get('AE',str(pathlib.Path.home()/'Æ'))).expanduser().resolve()
 release=base/'uniomni-releases'/'1.1.0-PAYLOAD_SHORT'
@@ -60,8 +65,10 @@ print('Installed:',release,'\\nCommand:',launcher,'\\nStart:',launcher,'serve',f
 subprocess.run([str(launcher),'cycle'],check=True,stdout=subprocess.DEVNULL)
 if '--serve' in sys.argv: os.execv(str(launcher),[str(launcher),'serve'])
 UNIOMNI_PY
-exit 0
+)
+installer_status=$?
+if false; then
 __UNIOMNI_PAYLOAD__
 '''.replace('PAYLOAD_SHA',h).replace('PAYLOAD_SHORT',h[:12])
-(root/'UNIOMNI_STAGE0.sh').write_text(header+base64.b64encode(payload).decode()+'\n')
+(root/'UNIOMNI_STAGE0.sh').write_text(header+base64.b64encode(payload).decode()+'\n__UNIOMNI_PAYLOAD_END__\nfi\nUNIOMNI_INSTALL_STATUS=$installer_status\n')
 print('Packaged',len(files),'files; payload',h)
