@@ -34,6 +34,8 @@
     "tests/test_runtime.py": "b3bd039a4dbfe940b8d329fdd0860e70b8efff2a80bd38fdeed16a2e33363362",
     "tools/extensions.py": "7fc34cd525b01f3965944dee5c88c000ea9637eef85675e132d2aa14551f300c",
     "tools/package.py": "6181d46bdbaf55fe3234818fa76d39b46f5db0ab698c01e616668f669b953184",
-    "tools/verify.py": "37ca15c5ff0fa1d2aa4a1eedf4b5ec3da6f28bedbbfd21d8f1aa6ecc08ec7916"
+    "tools/verify.py": "37ca15c5ff0fa1d2aa4a1eedf4b5ec3da6f28bedbbfd21d8f1aa6ecc08ec7916",
+    "tools/ccpp_bridge.py": "54ed7d4de67a7819ca1afa1f37abc39cd7e9356fa11cbf26b0c87cbf1503626c",
+    "docs/CCPP_POLICY_BRIDGE.md": "d931314b68812c0e268db2c7b983b04be4a665507cb6825f50d2c960bd977ccf"
   }
 }
