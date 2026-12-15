@@ -1,10 +1,10 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": {
     ".env.example": "b3e2408d46aee6b2fd3ab10437c4743e34a2deaf7721eeb2070e35faced87754",
-    ".github/workflows/verify.yml": "4b934354228e47cdd2d4c9e49a19c0a98de23a723bed1933d62a0379abbf5950",
+    ".github/workflows/verify.yml": "0f869f5cddee0df5fe6f38616c32eba6fdcb37a1ac55269bd3f999007aed3a38",
     ".gitignore": "017e0de4fd3d3aa70bbe31447c476588942e0073f0942df2e5eded84b68dcfdf",
-    "README.md": "4c2c36d95297aecb11208649ab114322feb24c5825bff0b45fb03aebcb754828",
+    "README.md": "6ede5c17d9ded991c19758bd341cfed1ec454b9782144584be93fece7c376a4c",
     "SECURITY.md": "0c22bc018c53ce89015431a03d259fe22c91b1d2e3a4763e063f6087cd747330",
     "cloudflare/worker.mjs": "1d90757ba001c55fe2b2455a218358b659a498f92b11ddc2519223186c1dee08",
     "cloudflare/wrangler.jsonc": "3e0b3e6aa9d34d3c10c9ce80a512c22f9144d4af8a5ceb54812d3e37a3990763",
@@ -30,10 +30,18 @@
     "runtime/app.js": "597d854619e02fc3f838787cf9531d4ed711c38ca4c45c58bf56a5ec7a6c78ad",
     "runtime/index.html": "ff2f6d18f994c6442595eef0cf031cb46015a772e036f91c048bef90e9f22747",
     "runtime/style.css": "2cb1e3c6d1178eb5fb1500a12866d3ca77b8f34b90157c00a50d62be9d5b38b6",
-    "runtime/uniomni.py": "09a04da82e287a94b8de2974b21b5c67b6204606912edcebbcbdee51495fe7cb",
+    "runtime/uniomni.py": "5419952daa7b3a59775386da052b85b0d278bb3d83db5b4c2be79a90b6263b2a",
     "tests/test_runtime.py": "b3bd039a4dbfe940b8d329fdd0860e70b8efff2a80bd38fdeed16a2e33363362",
     "tools/extensions.py": "7fc34cd525b01f3965944dee5c88c000ea9637eef85675e132d2aa14551f300c",
-    "tools/package.py": "6181d46bdbaf55fe3234818fa76d39b46f5db0ab698c01e616668f669b953184",
-    "tools/verify.py": "37ca15c5ff0fa1d2aa4a1eedf4b5ec3da6f28bedbbfd21d8f1aa6ecc08ec7916"
+    "tools/package.py": "476039b40f2d5b778541d87c99b96f606a6e83fa6d22ff52d4a79e982991c794",
+    "tools/verify.py": "37ca15c5ff0fa1d2aa4a1eedf4b5ec3da6f28bedbbfd21d8f1aa6ecc08ec7916",
+    "runtime/omnivoid.py": "87d458891e63db0f1a008c8aff5000d9b9201c551891f7e86a5048bcd3d8d137",
+    "runtime/omnivoid_web.py": "66665665f16a943c7223140afbad0230063ab76e678b18e8e3b9c966b92d7e8a",
+    "runtime/omnivoid_ui.html": "fd4d01f3fcb1b58ac34178bd462a2718f15a527354df48881758378606b486ac",
+    "runtime/omnivoid_ui.js": "b07484b0518d1acb8704eebb40bf517adc963865a95cab2164322237eab72fc9",
+    "tools/omni.py": "f2e25e0f6d333648a8c8395a23800883aa48a61228c015945d426775ce1cb2f6",
+    "tests/test_omnivoid.py": "34545f57dd38d63e14fa401ad4279a13fb7fb0d4c974cb50060523621333ea16",
+    "tests/test_omnivoid_web.py": "d3c053b90e699148103c223da57e414ebb2f2a7ccec23ef0a2f587b2a9465823",
+    "docs/OMNIVOID.md": "37f0c49e0468eb6d3b1a287c04091d3f70154f3adb04ea54cb94f9fd51491a0b"
   }
 }
