@@ -126,6 +126,9 @@ def _atomic_write(path: pathlib.Path, data: bytes, mode: int = 0o600) -> None:
 def _safe_member(name: str) -> pathlib.PurePosixPath:
     if not name or "\x00" in name or "\\" in name:
         raise ArchiveRejected(f"Unsafe archive member name: {name!r}")
+    raw_parts = name.rstrip("/").split("/")
+    if not raw_parts or any(part in ("", ".", "..") for part in raw_parts):
+        raise ArchiveRejected(f"Archive path traversal rejected: {name!r}")
     path = pathlib.PurePosixPath(name)
     if path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
         raise ArchiveRejected(f"Archive path traversal rejected: {name!r}")
@@ -141,16 +144,17 @@ def _archive_inventory(zf: zipfile.ZipFile) -> list[tuple[zipfile.ZipInfo, pathl
     seen = set()
     accepted = []
     for info in infos:
+        mode = (info.external_attr >> 16) & 0xFFFF
+        file_type = stat.S_IFMT(mode)
+        if stat.S_ISLNK(mode) or file_type not in (0, stat.S_IFREG, stat.S_IFDIR):
+            raise ArchiveRejected(f"Non-regular archive entry rejected: {info.filename}")
+        path = _safe_member(info.filename)
         if info.is_dir():
             continue
-        path = _safe_member(info.filename)
         key = path.as_posix().casefold()
         if key in seen:
             raise ArchiveRejected(f"Duplicate archive path: {info.filename}")
         seen.add(key)
-        mode = (info.external_attr >> 16) & 0xFFFF
-        if stat.S_ISLNK(mode):
-            raise ArchiveRejected(f"Symbolic link entry rejected: {info.filename}")
         if info.flag_bits & 0x1:
             raise ArchiveRejected(f"Encrypted ZIP member is unsupported: {info.filename}")
         if info.file_size < 0 or info.compress_size < 0:
@@ -295,10 +299,8 @@ class OmniVoid:
                         object_path = self.objects_dir / object_hash[:2] / object_hash
                         target = staging / "files" / pathlib.Path(*relative.parts)
                         target.parent.mkdir(parents=True, exist_ok=True)
-                        try:
-                            os.link(object_path, target)
-                        except OSError:
-                            shutil.copyfile(object_path, target)
+                        shutil.copyfile(object_path, target)
+                        os.chmod(target, 0o400)
                         suffix = pathlib.Path(relative.name).suffix.lower()
                         language = LANGUAGES.get(suffix)
                         if language:
