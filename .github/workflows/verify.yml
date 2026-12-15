@@ -21,7 +21,7 @@ jobs:
       - name: Isolated installer smoke test
         run: AE="$RUNNER_TEMP/uniomni-ae" HOME="$RUNNER_TEMP/uniomni-home" bash UNIOMNI_STAGE0.sh
       - name: Reproducible packaging
-        run: python3 tools/package.py && git diff --exit-code -- release.json
+        run: python3 tools/package.py && git diff --exit-code -- release.json && bash -n UNIOMNI_STAGE0.sh
       - name: Publish rebuilt installer artifact
         uses: actions/upload-artifact@v4
         with:
