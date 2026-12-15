@@ -41,7 +41,7 @@
     "tests/test_runtime.py": "b3bd039a4dbfe940b8d329fdd0860e70b8efff2a80bd38fdeed16a2e33363362",
     "tools/extensions.py": "7fc34cd525b01f3965944dee5c88c000ea9637eef85675e132d2aa14551f300c",
     "tools/omni.py": "f2e25e0f6d333648a8c8395a23800883aa48a61228c015945d426775ce1cb2f6",
-    "tools/package.py": "0ccd833bdc72ca35b003c77a23409bbe3205c725ab4a55cadbdb36db5870e3a7",
+    "tools/package.py": "2594ac88ff3ef03bdaaf46c3a3d2d9d17b47344c961ad0ca4f22a0648796e8f4",
     "tools/verify.py": "37ca15c5ff0fa1d2aa4a1eedf4b5ec3da6f28bedbbfd21d8f1aa6ecc08ec7916"
   }
 }
