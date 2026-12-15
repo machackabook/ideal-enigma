@@ -2,7 +2,7 @@
   "version": "1.1.0",
   "files": {
     ".env.example": "b3e2408d46aee6b2fd3ab10437c4743e34a2deaf7721eeb2070e35faced87754",
-    ".github/workflows/verify.yml": "0f869f5cddee0df5fe6f38616c32eba6fdcb37a1ac55269bd3f999007aed3a38",
+    ".github/workflows/verify.yml": "177a2d0191e87f60effb1446aa2c2f7fdecc2a0369c43ec74126a675bf22d959",
     ".gitignore": "017e0de4fd3d3aa70bbe31447c476588942e0073f0942df2e5eded84b68dcfdf",
     "README.md": "9027ca6925da50209e50ae80d9b10435417db967b4e8ceb8201cbeb6a862d747",
     "SECURITY.md": "0c22bc018c53ce89015431a03d259fe22c91b1d2e3a4763e063f6087cd747330",
@@ -41,7 +41,7 @@
     "tests/test_runtime.py": "b3bd039a4dbfe940b8d329fdd0860e70b8efff2a80bd38fdeed16a2e33363362",
     "tools/extensions.py": "7fc34cd525b01f3965944dee5c88c000ea9637eef85675e132d2aa14551f300c",
     "tools/omni.py": "f2e25e0f6d333648a8c8395a23800883aa48a61228c015945d426775ce1cb2f6",
-    "tools/package.py": "476039b40f2d5b778541d87c99b96f606a6e83fa6d22ff52d4a79e982991c794",
+    "tools/package.py": "0ccd833bdc72ca35b003c77a23409bbe3205c725ab4a55cadbdb36db5870e3a7",
     "tools/verify.py": "37ca15c5ff0fa1d2aa4a1eedf4b5ec3da6f28bedbbfd21d8f1aa6ecc08ec7916"
   }
 }
