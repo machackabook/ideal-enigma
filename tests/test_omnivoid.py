@@ -114,6 +114,18 @@ class OmniVoidContracts(unittest.TestCase):
         manifest = self.engine.absorb_stream(io.BytesIO(payload), len(payload), "nested-project")
         self.assertEqual(manifest["capabilities"]["npm:test"]["cwd"], "repo")
 
+    def test_unzip_all_reports_rejected_archives_and_continues(self):
+        downloads = self.root / "Downloads"
+        downloads.mkdir()
+        (downloads / "bad.zip").write_bytes(make_zip({"../escape.txt": "outside"}))
+        (downloads / "good.zip").write_bytes(make_zip({"safe.txt": "inside"}))
+        results = self.engine.unzip_all(downloads)
+        statuses = {row["archive"]: row["status"] for row in results}
+        self.assertEqual(statuses["bad.zip"], "rejected")
+        self.assertEqual(statuses["good.zip"], "extracted")
+        self.assertFalse((self.root / "escape.txt").exists())
+        self.assertEqual((downloads / "good/safe.txt").read_text(), "inside")
+
     def test_dependency_status_lists_scriptures_installers(self):
         dependencies = self.root / "scriptures" / "dependencies"
         dependencies.mkdir(parents=True)
