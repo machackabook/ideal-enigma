@@ -564,9 +564,12 @@ class OmniVoid:
                             shutil.copyfileobj(source, output, CHUNK_SIZE)
                 os.replace(stage, destination)
                 results.append({"archive": archive_path.name, "status": "extracted", "destination": str(destination)})
-            except zipfile.BadZipFile as error:
+            except zipfile.BadZipFile:
                 results.append({"archive": archive_path.name, "status": "rejected", "reason": "invalid ZIP or CRC failure"})
-                raise ArchiveRejected(f"{archive_path.name}: invalid ZIP or CRC failure") from error
+            except ArchiveRejected as error:
+                results.append({"archive": archive_path.name, "status": "rejected", "reason": str(error)[:500]})
+            except OSError as error:
+                results.append({"archive": archive_path.name, "status": "error", "reason": str(error)[:500]})
             finally:
                 if stage.exists():
                     shutil.rmtree(stage)
