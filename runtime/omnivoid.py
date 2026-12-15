@@ -407,7 +407,7 @@ class OmniVoid:
                         name, target = match.groups()
                         module = target.split(":", 1)[0]
                         capabilities["python:" + name] = {
-                            "runner": "python", "argv": [sys.executable, "-m", module],
+                            "runner": "python", "argv": ["python3", "-m", module],
                             "description": "Declared Python project script", "source": "pyproject.toml",
                         }
         return capabilities
