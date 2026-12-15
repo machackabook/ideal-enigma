@@ -14,6 +14,7 @@ header='''#!/usr/bin/env bash
 # [SS][TDOC-UNIOMNI-STAGE0-V1.0]
 # Copyright: The Architect / Nexus / Cryptic News LLC
 # Project: The Nexus Generation: GaiaSSoul / SERIES: The Nexus of Gaia
+uniomni_stage0_main() {
 (
 set -euo pipefail
 umask 077
@@ -69,5 +70,5 @@ installer_status=$?
 if false; then
 __UNIOMNI_PAYLOAD__
 '''.replace('PAYLOAD_SHA',h).replace('PAYLOAD_SHORT',h[:12])
-(root/'UNIOMNI_STAGE0.sh').write_text(header+base64.b64encode(payload).decode()+'\n__UNIOMNI_PAYLOAD_END__\nfi\nUNIOMNI_INSTALL_STATUS=$installer_status\nprintf "UNIOMNI installer status: %s\\n" "$installer_status"\n')
+(root/'UNIOMNI_STAGE0.sh').write_text(header+base64.b64encode(payload).decode()+'\n__UNIOMNI_PAYLOAD_END__\nfi\nUNIOMNI_INSTALL_STATUS=$installer_status\nprintf "UNIOMNI installer status: %s\\n" "$installer_status"\nreturn "$installer_status"\n}\nuniomni_stage0_main "$@"\n')
 print('Packaged',len(files),'files; payload',h)
