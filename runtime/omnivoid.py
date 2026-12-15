@@ -431,20 +431,34 @@ class OmniVoid:
         row = self.registry["apps"].get(app_id)
         if row is None:
             raise OmniVoidError(f"Unknown app: {app_id}")
-        manifest_path = pathlib.Path(row["path"]) / "app.json"
+        app_root = pathlib.Path(row["path"])
+        if app_root.is_symlink() or not app_root.is_dir():
+            raise OmniVoidError(f"Application folder missing or unsafe: {app_id}")
+        manifest_path = app_root / "app.json"
         if not manifest_path.is_file() or manifest_path.is_symlink():
             raise OmniVoidError(f"Application manifest missing or unsafe: {app_id}")
         return json.loads(manifest_path.read_text(encoding="utf-8"))
 
     def verify_app(self, app_id: str) -> dict:
         manifest = self.inspect_app(app_id)
+        app_root = pathlib.Path(self.registry["apps"][app_id]["path"])
+        files_root = app_root / "files"
+        if files_root.is_symlink() or not files_root.is_dir():
+            raise OmniVoidError(f"Application file tree missing or unsafe: {app_id}")
         failures = []
         checked = 0
         for item in manifest["files"]:
-            object_path = self.objects_dir / item["sha256"][:2] / item["sha256"]
-            if object_path.is_symlink() or not object_path.is_file() or _sha256_file(object_path) != item["sha256"]:
-                failures.append(item["path"])
-            else:
+            relative = _safe_member(item["path"])
+            expected = item["sha256"]
+            object_path = self.objects_dir / expected[:2] / expected
+            tree_path = files_root / pathlib.Path(*relative.parts)
+            object_ok = not object_path.is_symlink() and object_path.is_file() and _sha256_file(object_path) == expected
+            tree_ok = not tree_path.is_symlink() and tree_path.is_file() and _sha256_file(tree_path) == expected
+            if not object_ok:
+                failures.append("object:" + item["path"])
+            if not tree_ok:
+                failures.append("tree:" + item["path"])
+            if object_ok and tree_ok:
                 checked += 1
         archive_path = self.objects_dir / manifest["archive_sha256"][:2] / manifest["archive_sha256"]
         archive_ok = archive_path.is_file() and not archive_path.is_symlink() and _sha256_file(archive_path) == manifest["archive_sha256"]
