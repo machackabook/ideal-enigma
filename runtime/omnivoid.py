@@ -27,7 +27,7 @@ MAX_FILES = 20000
 MAX_COMPRESSION_RATIO = 200
 MAX_EXECUTION_SECONDS = 300
 SCRIPTURES_REPO = "https://github.com/machackabook/scriptures"
-SCRIPTURES_DEPENDENCIES = SCRIPTURES_REPO + "/blob/main/DEPENDENCIES.md"
+SCRIPTURES_DEPENDENCIES = SCRIPTURES_REPO + "/tree/main/dependencies"
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._ -]{0,79}$")
 ALIAS_RE = re.compile(r"^[A-Za-z][A-Za-z0-9._-]{0,47}$")
 LANGUAGES = {
@@ -600,17 +600,22 @@ class OmniVoid:
         return results
 
     def dependency_status(self, path: str | pathlib.Path | None = None) -> dict:
-        configured = path or os.environ.get("OMNI_SCRIPTURES_DEPENDENCIES")
+        configured = path or os.environ.get("OMNI_SCRIPTURES_DEPS_DIR")
         candidates = [pathlib.Path(configured).expanduser()] if configured else [
-            pathlib.Path.home() / "src/scriptures/DEPENDENCIES.md",
-            pathlib.Path.home() / "scriptures/DEPENDENCIES.md",
+            pathlib.Path.home() / "src/scriptures/dependencies",
+            pathlib.Path.home() / "scriptures/dependencies",
+            pathlib.Path.home() / "NEXUS/scriptures/dependencies",
         ]
         for candidate in candidates:
             if candidate.is_file() and not candidate.is_symlink():
+                candidate = candidate.parent
+            if candidate.is_dir() and not candidate.is_symlink():
+                entries = sorted(item.name for item in candidate.iterdir()
+                                 if item.is_file() and not item.is_symlink())
                 return {"source": str(candidate.resolve()), "available": True,
-                        "bytes": candidate.stat().st_size, "authority": SCRIPTURES_REPO}
+                        "entries": entries, "authority": SCRIPTURES_REPO}
         return {"source": SCRIPTURES_DEPENDENCIES, "available": False,
-                "instruction": "Clone the private Scriptures repository or set OMNI_SCRIPTURES_DEPENDENCIES to its DEPENDENCIES.md path."}
+                "instruction": "Clone the private Scriptures repository or set OMNI_SCRIPTURES_DEPS_DIR to its dependencies directory."}
 
 def _install_homebrew() -> int:
     if sys.platform != "darwin":
