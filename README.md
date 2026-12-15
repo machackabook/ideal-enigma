@@ -68,7 +68,7 @@ Start the local drag-and-drop panel from a checkout:
 
     python3 tools/omni.py serve --port 6081
 
-CLI entry point: tools/omni.py. Full architecture, commands, limits, and trust model: [docs/OMNIVOID.md](docs/OMNIVOID.md). The dependency authority is the private [machackabook/scriptures](https://github.com/machackabook/scriptures) repository and its DEPENDENCIES.md catalog. The core remains Python standard-library-only.
+CLI entry point: tools/omni.py. Full architecture, commands, limits, and trust model: [docs/OMNIVOID.md](docs/OMNIVOID.md). The dependency authority is the private [machackabook/scriptures](https://github.com/machackabook/scriptures) repository and its platform installers under dependencies/. The core remains Python standard-library-only.
 
 ## Supplied layers and extension boundary
 
