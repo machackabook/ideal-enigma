@@ -50,7 +50,10 @@ class OmniVoidContracts(unittest.TestCase):
         self.assertEqual(manifest["languages"]["JavaScript"], 1)
         files = {row["path"]: row for row in manifest["files"]}
         self.assertFalse(files["theme.css"]["functional_index"])
+        self.assertEqual(files["theme.css"]["kind"], "asset")
         self.assertTrue(files["test.js"]["functional_index"])
+        self.assertEqual(files["test.js"]["kind"], "source")
+        self.assertEqual(files["assets/icon.bin"]["kind"], "binary")
         self.assertTrue((self.root / "store/apps" / app_id / "files/theme.css").is_file())
         self.assertTrue(self.engine.verify_app(app_id)["verified"])
         self.assertIn("npm:test", self.engine.inspect_app(app_id)["capabilities"])
