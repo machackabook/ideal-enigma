@@ -69,5 +69,5 @@ installer_status=$?
 if false; then
 __UNIOMNI_PAYLOAD__
 '''.replace('PAYLOAD_SHA',h).replace('PAYLOAD_SHORT',h[:12])
-(root/'UNIOMNI_STAGE0.sh').write_text(header+base64.b64encode(payload).decode()+'\n__UNIOMNI_PAYLOAD_END__\nfi\nUNIOMNI_INSTALL_STATUS=$installer_status\n')
+(root/'UNIOMNI_STAGE0.sh').write_text(header+base64.b64encode(payload).decode()+'\n__UNIOMNI_PAYLOAD_END__\nfi\nUNIOMNI_INSTALL_STATUS=$installer_status\nprintf "UNIOMNI installer status: %s\\n" "$installer_status"\n')
 print('Packaged',len(files),'files; payload',h)
