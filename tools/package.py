@@ -46,18 +46,17 @@ if not release.exists():
 subprocess.run([sys.executable,str(release/'tools/verify.py')],check=True)
 bin=base/'bin';bin.mkdir(parents=True,exist_ok=True)
 launcher=bin/'uniomni'
-launcher.write_text('#!/usr/bin/env bash\\nexec '+shlex.quote(sys.executable)+' '+shlex.quote(str(release/'runtime/uniomni.py'))+' "$@"\\n');launcher.chmod(0o700)
+launcher.write_text('#!/usr/bin/env python3\nimport runpy,sys\nsys.argv[0] = '+repr(str(release/'runtime/uniomni.py'))+'\nrunpy.run_path(sys.argv[0],run_name="__main__")\n');launcher.chmod(0o700)
 omni_launcher=bin/'omni'
-omni_launcher.write_text('#!/usr/bin/env bash\nexec '+shlex.quote(sys.executable)+' '+shlex.quote(str(release/'tools/omni.py'))+' "$@"\n');omni_launcher.chmod(0o700)
+omni_script=str(release/'tools/omni.py')
+omni_launcher.write_text('#!/usr/bin/env python3\nimport runpy\nrunpy.run_path('+repr(omni_script)+',run_name="__main__")\n');omni_launcher.chmod(0o700)
 auto=base/'autonomous';auto.mkdir(parents=True,exist_ok=True)
 saved=auto/'UNIOMNI_STAGE0.sh'
 if self!=saved.resolve(): saved.write_bytes(self.read_bytes());saved.chmod(0o700)
 # Freedesktop registration is valid for Crostini Linux apps, not a ChromeOS-wide guarantee.
 if sys.platform.startswith('linux') and not os.environ.get('PREFIX','').startswith('/data/data/com.termux'):
  apps=pathlib.Path.home()/'.local/share/applications';apps.mkdir(parents=True,exist_ok=True)
- handler=bin/'uniomni-open'
- handler.write_text('#!/usr/bin/env bash\\nexec xdg-open http://127.0.0.1:6080/\\n');handler.chmod(0o700)
- execpath='"'+str(handler).replace('\\\\','\\\\\\\\').replace('"','\\\\"').replace('%','%%')+'" %u'
+ execpath='xdg-open http://127.0.0.1:6080/'
  (apps/'uniomni.desktop').write_text('[Desktop Entry]\\nType=Application\\nName=UNIOMNI\\nExec='+execpath+'\\nMimeType=x-scheme-handler/uniomni;\\nNoDisplay=true\\n')
  import shutil
  if shutil.which('xdg-mime'): subprocess.run(['xdg-mime','default','uniomni.desktop','x-scheme-handler/uniomni'],check=False)
