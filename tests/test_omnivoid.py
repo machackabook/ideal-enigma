@@ -40,18 +40,18 @@ class OmniVoidContracts(unittest.TestCase):
 
     def test_absorb_preserves_objects_and_indexes_code(self):
         payload = make_zip({
-            "sample/package.json": json.dumps({"name": "sample", "scripts": {"test": "node test.js"}}),
-            "sample/test.js": "console.log('ok')",
-            "sample/theme.css": "body { color: red }",
-            "sample/assets/icon.bin": b"\x00\x01\x02",
+            "package.json": json.dumps({"name": "sample", "scripts": {"test": "node test.js"}}),
+            "test.js": "console.log('ok')",
+            "theme.css": "body { color: red }",
+            "assets/icon.bin": b"\x00\x01\x02",
         })
         manifest = self.engine.absorb_stream(ShortReader(payload), len(payload), "Sample App")
         app_id = manifest["app_id"]
         self.assertEqual(manifest["languages"]["JavaScript"], 1)
         files = {row["path"]: row for row in manifest["files"]}
-        self.assertFalse(files["sample/theme.css"]["functional_index"])
-        self.assertTrue(files["sample/test.js"]["functional_index"])
-        self.assertTrue((self.root / "store/apps" / app_id / "files/sample/theme.css").is_file())
+        self.assertFalse(files["theme.css"]["functional_index"])
+        self.assertTrue(files["test.js"]["functional_index"])
+        self.assertTrue((self.root / "store/apps" / app_id / "files/theme.css").is_file())
         self.assertTrue(self.engine.verify_app(app_id)["verified"])
         self.assertIn("npm:test", self.engine.inspect_app(app_id)["capabilities"])
 
