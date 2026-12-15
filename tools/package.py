@@ -42,6 +42,8 @@ subprocess.run([sys.executable,str(release/'tools/verify.py')],check=True)
 bin=base/'bin';bin.mkdir(parents=True,exist_ok=True)
 launcher=bin/'uniomni'
 launcher.write_text('#!/usr/bin/env bash\\nexec '+shlex.quote(sys.executable)+' '+shlex.quote(str(release/'runtime/uniomni.py'))+' "$@"\\n');launcher.chmod(0o700)
+omni_launcher=bin/'omni'
+omni_launcher.write_text('#!/usr/bin/env bash\nexec '+shlex.quote(sys.executable)+' '+shlex.quote(str(release/'tools/omni.py'))+' "$@"\n');omni_launcher.chmod(0o700)
 auto=base/'autonomous';auto.mkdir(parents=True,exist_ok=True)
 saved=auto/'UNIOMNI_STAGE0.sh'
 if self!=saved.resolve(): saved.write_bytes(self.read_bytes());saved.chmod(0o700)
