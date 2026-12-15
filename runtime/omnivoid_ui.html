@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OmniVoid · Absorb Void</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#0b1020;color:#edf2ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1a2b4c 0,transparent 42%),#0b1020}
+main{max-width:1100px;margin:0 auto;padding:32px 20px 64px}header{padding:30px 24px;border-bottom:1px solid #26344e}
+header small{letter-spacing:.18em;color:#75d9ff;font-weight:700}h1{font-size:clamp(2rem,5vw,3.4rem);margin:.35rem 0}p{color:#b9c6dc;line-height:1.55}
+.panel{background:#111b2d;border:1px solid #2a3c59;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 16px 50px #0003}
+label{display:block;margin:12px 0;color:#cbd5e1}input{width:100%;padding:12px;border:1px solid #40516d;border-radius:9px;background:#091222;color:#fff;margin-top:6px}
+.drop{border:2px dashed #3c78a5;border-radius:16px;padding:42px 18px;text-align:center;background:#0c1a2b;transition:.15s}
+.drop.active{border-color:#6ee7b7;background:#103027}.drop strong{display:block;font-size:1.2rem}
+button{border:0;border-radius:9px;padding:12px 18px;background:#00a8c7;color:#001018;font-weight:800;cursor:pointer;margin:6px 6px 0 0}
+button:disabled{opacity:.55;cursor:wait}.muted{color:#91a2bb;font-size:.9rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#07101e;padding:16px;border-radius:10px;color:#c4f1ff;max-height:340px;overflow:auto}
+.app{padding:12px 0;border-bottom:1px solid #293950}.app:last-child{border:0}.tag{font-size:.8rem;color:#6ee7b7}
+</style>
+</head>
+<body>
+<header><small>GAIA / NEXUS · OMNI KERNEL</small><h1>OMNIVOID</h1><p>Absorb once. Index everything. Reuse verified capabilities.</p></header>
+<main>
+<section class="panel">
+<h2>Absorb Void</h2>
+<p>Drop an application ZIP. OmniVoid streams it to disk, validates archive boundaries, stores immutable SHA-256 objects, and indexes source capabilities. Nothing executes during absorption.</p>
+<label>Local access token<input id="token" type="password" autocomplete="off" placeholder="Paste the token from the server's local token file"></label>
+<label>Application name<input id="app-name" type="text" maxlength="80" placeholder="Detected from ZIP filename"></label>
+<div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose or drop an application ZIP">
+<strong>Drop application ZIP here</strong><span class="muted">or choose a ZIP from this device</span>
+<input id="file" type="file" accept=".zip,application/zip" hidden>
+<button id="choose" type="button">Choose ZIP</button>
+</div>
+<p id="status" class="muted" role="status">Ready. No archive has been uploaded.</p>
+<button id="refresh" type="button">Refresh application registry</button>
+</section>
+<section class="panel"><h2>Absorbed applications</h2><div id="apps" class="muted">Enter the local token and refresh the registry.</div></section>
+<section class="panel"><h2>Ingestion receipt</h2><pre id="receipt">No receipt yet.</pre></section>
+<section class="panel"><h2>Execution boundary</h2><p>Capabilities are discovered, not trusted. Add an alias with the CLI, inspect the package, verify its object hashes, then explicitly trust the exact archive digest before invoking a capability.</p><pre>python3 tools/omni.py list
+python3 tools/omni.py inspect APP_ID
+python3 tools/omni.py alias add ALIAS APP_ID CAPABILITY
+python3 tools/omni.py trust APP_ID --sha256 ARCHIVE_SHA256
+python3 tools/omni.py call ALIAS</pre></section>
+</main>
+</body></html>
