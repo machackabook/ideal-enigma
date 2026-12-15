@@ -9,6 +9,7 @@ import urllib.request
 import zipfile
 from http.server import ThreadingHTTPServer
 
+from runtime.omnivoid import OmniVoid
 from runtime.omnivoid_web import OmniVoidHandler
 
 def zip_payload():
@@ -25,6 +26,7 @@ class OmniVoidWebContracts(unittest.TestCase):
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), OmniVoidHandler)
         self.server.root = self.root
         self.server.token = "local-test-token"
+        self.server.engine = OmniVoid(self.root)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
         self.url = "http://127.0.0.1:" + str(self.server.server_port)
