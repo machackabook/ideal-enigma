@@ -1,0 +1,103 @@
+import io
+import json
+import pathlib
+import tempfile
+import unittest
+import zipfile
+
+from runtime.omnivoid import ArchiveRejected, OmniVoid, StreamReader
+
+class ShortReader:
+    def __init__(self, payload, width=7):
+        self.stream = io.BytesIO(payload)
+        self.width = width
+    def read(self, size=-1):
+        if size < 0:
+            size = self.width
+        return self.stream.read(min(size, self.width))
+
+def make_zip(entries):
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, content in entries.items():
+            archive.writestr(name, content)
+    return buffer.getvalue()
+
+class OmniVoidContracts(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self.temp.name)
+        self.engine = OmniVoid(self.root / "store")
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_stream_reader_handles_short_reads(self):
+        payload = b"abcdefghijk" * 100
+        reader = StreamReader(ShortReader(payload), len(payload))
+        self.assertEqual(b"".join(reader.iter_chunked(31)), payload)
+        self.assertEqual(reader.remaining, 0)
+
+    def test_absorb_preserves_objects_and_indexes_code(self):
+        payload = make_zip({
+            "sample/package.json": json.dumps({"name": "sample", "scripts": {"test": "node test.js"}}),
+            "sample/test.js": "console.log('ok')",
+            "sample/theme.css": "body { color: red }",
+            "sample/assets/icon.bin": b"\x00\x01\x02",
+        })
+        manifest = self.engine.absorb_stream(ShortReader(payload), len(payload), "Sample App")
+        app_id = manifest["app_id"]
+        self.assertEqual(manifest["languages"]["JavaScript"], 1)
+        files = {row["path"]: row for row in manifest["files"]}
+        self.assertFalse(files["sample/theme.css"]["functional_index"])
+        self.assertTrue(files["sample/test.js"]["functional_index"])
+        self.assertTrue((self.root / "store/apps" / app_id / "files/sample/theme.css").is_file())
+        self.assertTrue(self.engine.verify_app(app_id)["verified"])
+        self.assertIn("npm:test", self.engine.inspect_app(app_id)["capabilities"])
+
+    def test_alias_requires_explicit_trust_and_exact_digest(self):
+        payload = make_zip({
+            "package.json": json.dumps({"scripts": {"test": "node test.js"}}),
+            "test.js": "process.exit(0)",
+        })
+        manifest = self.engine.absorb_stream(io.BytesIO(payload), len(payload), "trusted-app")
+        app_id = manifest["app_id"]
+        self.engine.add_alias("test-app", app_id, "npm:test")
+        with self.assertRaisesRegex(ValueError, "not trusted"):
+            self.engine.call_alias("test-app")
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            self.engine.trust_app(app_id, "0" * 64)
+        self.engine.trust_app(app_id, manifest["archive_sha256"])
+        self.assertEqual(self.engine.trust["trusted"][app_id], manifest["archive_sha256"])
+
+    def test_path_traversal_rejected_without_registry_mutation(self):
+        payload = make_zip({"../escape.txt": "outside"})
+        with self.assertRaises(ArchiveRejected):
+            self.engine.absorb_stream(io.BytesIO(payload), len(payload), "bad-app")
+        self.assertEqual(self.engine.list_apps(), [])
+        self.assertFalse((self.root / "escape.txt").exists())
+
+    def test_high_compression_ratio_rejected(self):
+        payload = make_zip({"huge.txt": "A" * (1024 * 1024)})
+        with self.assertRaises(ArchiveRejected):
+            self.engine.absorb_stream(io.BytesIO(payload), len(payload), "bomb-app")
+        self.assertEqual(self.engine.list_apps(), [])
+
+    def test_unzip_all_never_overwrites_existing_folder(self):
+        downloads = self.root / "Downloads"
+        downloads.mkdir()
+        (downloads / "one.zip").write_bytes(make_zip({"folder/file.txt": "content"}))
+        (downloads / "one").mkdir()
+        result = self.engine.unzip_all(downloads)
+        self.assertEqual(result[0]["status"], "skipped-existing")
+        (downloads / "two.zip").write_bytes(make_zip({"folder/file.txt": "content"}))
+        result = self.engine.unzip_all(downloads)
+        self.assertEqual(result[1]["status"], "extracted")
+        self.assertEqual((downloads / "two/folder/file.txt").read_text(), "content")
+
+    def test_dependency_authority_points_to_scriptures(self):
+        status = self.engine.dependency_status(self.root / "missing" / "DEPENDENCIES.md")
+        self.assertEqual(status["authority"], "https://github.com/machackabook/scriptures")
+
+if __name__ == "__main__":
+    unittest.main()
