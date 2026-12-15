@@ -36,7 +36,7 @@
     "runtime/omnivoid_web.py": "66665665f16a943c7223140afbad0230063ab76e678b18e8e3b9c966b92d7e8a",
     "runtime/style.css": "2cb1e3c6d1178eb5fb1500a12866d3ca77b8f34b90157c00a50d62be9d5b38b6",
     "runtime/uniomni.py": "5419952daa7b3a59775386da052b85b0d278bb3d83db5b4c2be79a90b6263b2a",
-    "tests/test_omnivoid.py": "43968ba09e2c037045350d9c37dc5aad06b07aa05494abbdc82ce3e80bcd0b2d",
+    "tests/test_omnivoid.py": "9222ee832aca490edbe91eafb5ff4039cd32b129801c7d623553f88979880c96",
     "tests/test_omnivoid_web.py": "d3c053b90e699148103c223da57e414ebb2f2a7ccec23ef0a2f587b2a9465823",
     "tests/test_runtime.py": "b3bd039a4dbfe940b8d329fdd0860e70b8efff2a80bd38fdeed16a2e33363362",
     "tools/extensions.py": "7fc34cd525b01f3965944dee5c88c000ea9637eef85675e132d2aa14551f300c",
