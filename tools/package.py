@@ -3,7 +3,7 @@
 import base64,gzip,hashlib,io,json,pathlib,tarfile
 root=pathlib.Path(__file__).resolve().parent.parent
 files=sorted(p for p in root.rglob('*') if p.is_file() and '.git' not in p.parts and '__pycache__' not in p.parts and p.name not in ('UNIOMNI_STAGE0.sh','release.json'))
-manifest={'version':'1.0.0','files':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}}
+manifest={'version':'1.1.0','files':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}}
 (root/'release.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n')
 buf=io.BytesIO()
 with tarfile.open(fileobj=buf,mode='w') as t:
@@ -26,7 +26,7 @@ self=pathlib.Path(sys.argv[1]).resolve()
 payload=base64.b64decode(self.read_text().split('__UNIOMNI_PAYLOAD__\\n',1)[1])
 if hashlib.sha256(payload).hexdigest()!='PAYLOAD_SHA': sys.exit('Installer payload integrity failure')
 base=pathlib.Path(os.environ.get('AE',str(pathlib.Path.home()/'Æ'))).expanduser().resolve()
-release=base/'uniomni-releases'/'1.0.0-PAYLOAD_SHORT'
+release=base/'uniomni-releases'/'1.1.0-PAYLOAD_SHORT'
 if not release.exists():
  release.parent.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory(dir=release.parent) as tmp:
