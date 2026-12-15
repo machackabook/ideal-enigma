@@ -4,9 +4,9 @@ OmniVoid is the application-absorption and capability-routing subsystem of UNIOM
 
 ## Dependency authority
 
-The dependency source of truth is the private [machackabook/scriptures](https://github.com/machackabook/scriptures) repository, especially [DEPENDENCIES.md](https://github.com/machackabook/scriptures/blob/main/DEPENDENCIES.md). The initial engine uses Python's standard library only. Third-party tools are discovered and invoked from their installed host environment; proprietary application binaries are not copied into the repository.
+The dependency source of truth is the private [machackabook/scriptures](https://github.com/machackabook/scriptures) repository, especially the platform-specific installers in [scriptures/dependencies](https://github.com/machackabook/scriptures/tree/main/dependencies). The initial engine uses Python's standard library only. Third-party tools are discovered and invoked from their installed host environment; proprietary application binaries are not copied into the repository.
 
-Set OMNI_SCRIPTURES_DEPENDENCIES to the local path of scriptures/DEPENDENCIES.md if you want omni deps show to report the local checkout.
+Set OMNI_SCRIPTURES_DEPS_DIR to the local path of scriptures/dependencies if you want omni deps show to report the local checkout and enumerate its platform installers.
 
 ## Install and start
 
