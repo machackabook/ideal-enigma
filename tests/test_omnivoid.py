@@ -70,6 +70,17 @@ class OmniVoidContracts(unittest.TestCase):
         self.engine.trust_app(app_id, manifest["archive_sha256"])
         self.assertEqual(self.engine.trust["trusted"][app_id], manifest["archive_sha256"])
 
+    def test_verify_detects_modified_app_tree(self):
+        payload = make_zip({"entry.js": "console.log('original')"})
+        manifest = self.engine.absorb_stream(io.BytesIO(payload), len(payload), "mutable-tree")
+        app_id = manifest["app_id"]
+        extracted = self.root / "store/apps" / app_id / "files/entry.js"
+        extracted.chmod(0o600)
+        extracted.write_text("console.log('tampered')", encoding="utf-8")
+        receipt = self.engine.verify_app(app_id)
+        self.assertFalse(receipt["verified"])
+        self.assertIn("tree:entry.js", receipt["failures"])
+
     def test_path_traversal_rejected_without_registry_mutation(self):
         payload = make_zip({"../escape.txt": "outside"})
         with self.assertRaises(ArchiveRejected):
