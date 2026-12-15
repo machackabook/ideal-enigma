@@ -27,7 +27,7 @@ The server binds only to 127.0.0.1. It creates a local token at OMNIVOID_HOME/st
 6. Language and capability indexes are produced from source extensions and declared package/build manifests.
 7. A hash-chained event receipt records the absorption.
 
-CSS, maps, documentation and media are de-prioritized in the functional source index, not deleted. The original archive and extracted file tree remain available.
+Each file is classified as source, binary, asset or other. CSS, maps, documentation and media are de-prioritized in the functional source index, not deleted. Original archive bytes, binary objects and the extracted file tree remain available.
 
 ## CLI
 
