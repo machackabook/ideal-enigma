@@ -357,7 +357,15 @@ class OmniVoid:
 
     def _discover_capabilities(self, root: pathlib.Path, files: list[dict]) -> dict:
         capabilities = {}
-        package_file = root / "package.json"
+        manifest_names = ("package.json", "Makefile", "Cargo.toml", "go.mod", "pyproject.toml")
+        project_root = root
+        if not any((root / name).is_file() for name in manifest_names):
+            candidates = [item for item in root.iterdir() if item.is_dir() and not item.is_symlink()
+                          and any((item / name).is_file() for name in manifest_names)]
+            if len(candidates) == 1:
+                project_root = candidates[0]
+        working_path = "." if project_root == root else project_root.relative_to(root).as_posix()
+        package_file = project_root / "package.json"
         if package_file.is_file():
             package = json.loads(package_file.read_text(encoding="utf-8"))
             scripts = package.get("scripts", {})
@@ -377,7 +385,7 @@ class OmniVoid:
                     if isinstance(name, str) and isinstance(entry, str):
                         capabilities["node:" + name] = {"runner": "node", "argv": ["node", entry],
                                                          "description": "Declared package executable", "source": "package.json"}
-        makefile = root / "Makefile"
+        makefile = project_root / "Makefile"
         if makefile.is_file():
             for line in makefile.read_text(encoding="utf-8", errors="replace").splitlines():
                 match = re.match(r"^([A-Za-z0-9_.-]+):(?:\s|$)", line)
@@ -387,15 +395,15 @@ class OmniVoid:
                         "runner": "make", "argv": ["make", target],
                         "description": "Declared Make target", "source": "Makefile",
                     }
-        cargo = root / "Cargo.toml"
-        if cargo.is_file() and (root / "src/main.rs").is_file():
+        cargo = project_root / "Cargo.toml"
+        if cargo.is_file() and (project_root / "src/main.rs").is_file():
             capabilities["cargo:run"] = {"runner": "cargo", "argv": ["cargo", "run"],
                                          "description": "Rust application entry point", "source": "Cargo.toml"}
-        go_mod = root / "go.mod"
+        go_mod = project_root / "go.mod"
         if go_mod.is_file() and any(item["path"].endswith(".go") for item in files):
             capabilities["go:run"] = {"runner": "go", "argv": ["go", "run", "."],
                                       "description": "Go module entry point", "source": "go.mod"}
-        pyproject = root / "pyproject.toml"
+        pyproject = project_root / "pyproject.toml"
         if pyproject.is_file():
             text = pyproject.read_text(encoding="utf-8", errors="replace")
             in_scripts = False
@@ -412,6 +420,8 @@ class OmniVoid:
                             "runner": "python", "argv": ["python3", "-m", module],
                             "description": "Declared Python project script", "source": "pyproject.toml",
                         }
+        for capability in capabilities.values():
+            capability["cwd"] = working_path
         return capabilities
 
     def list_apps(self) -> list[dict]:
@@ -479,6 +489,8 @@ class OmniVoid:
         manifest = self.inspect_app(app_id)
         if self.trust["trusted"].get(app_id) != manifest["archive_sha256"]:
             raise OmniVoidError(f"{app_id} is not trusted. Review it, then run: omni trust {app_id} --sha256 {manifest['archive_sha256']}")
+        if not self.verify_app(app_id)["verified"]:
+            raise OmniVoidError(f"Application integrity verification failed: {app_id}")
         capability = manifest["capabilities"][binding["capability"]]
         argv = capability["argv"]
         if not argv or argv[0] not in ALLOWED_RUNNERS:
@@ -486,12 +498,23 @@ class OmniVoid:
         if timeout < 1 or timeout > MAX_EXECUTION_SECONDS:
             raise OmniVoidError(f"Timeout must be between 1 and {MAX_EXECUTION_SECONDS} seconds")
         app_root = pathlib.Path(self.registry["apps"][app_id]["path"]) / "files"
+        relative_cwd = pathlib.PurePosixPath(capability.get("cwd", "."))
+        if relative_cwd.is_absolute() or ".." in relative_cwd.parts or app_root.is_symlink():
+            raise OmniVoidError("Capability working directory is unsafe")
+        working_dir = app_root
+        for part in relative_cwd.parts:
+            working_dir = working_dir / part
+            if working_dir.is_symlink():
+                raise OmniVoidError("Capability working directory contains a symlink")
+        working_dir = working_dir.resolve()
+        if not working_dir.is_dir() or os.path.commonpath((str(app_root.resolve()), str(working_dir))) != str(app_root.resolve()):
+            raise OmniVoidError("Capability working directory escapes the absorbed application")
         command = argv + list(args or [])
         environment = {"PATH": os.environ.get("PATH", ""), "HOME": str(app_root),
                        "TMPDIR": os.environ.get("TMPDIR", str(self.incoming_dir)),
                        "LANG": os.environ.get("LANG", "C.UTF-8"), "CI": "1"}
         try:
-            result = subprocess.run(command, cwd=app_root, env=environment, shell=False,
+            result = subprocess.run(command, cwd=working_dir, env=environment, shell=False,
                                     capture_output=True, text=True, timeout=timeout, check=False)
         except subprocess.TimeoutExpired as error:
             self._event("call-timeout", {"alias": alias, "app_id": app_id, "timeout": timeout})
