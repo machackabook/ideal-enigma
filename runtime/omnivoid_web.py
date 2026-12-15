@@ -77,7 +77,9 @@ class OmniVoidHandler(BaseHTTPRequestHandler):
         if route == "/api/apps":
             if not self.authorized():
                 return
-            self.send_body(200, OmniVoid(self.server.root).list_apps())
+            with self.server.engine.lock:
+                apps = self.server.engine.list_apps()
+            self.send_body(200, apps)
             return
         self.send_body(404, {"error": "Not found"})
 
@@ -85,36 +87,37 @@ class OmniVoidHandler(BaseHTTPRequestHandler):
         if not self.authorized():
             return
         route = urlsplit(self.path).path
-        engine = OmniVoid(self.server.root)
+        engine = self.server.engine
         try:
-            if route == "/api/absorb":
-                if self.headers.get("Transfer-Encoding"):
-                    raise OmniVoidError("Chunked transfer encoding is not accepted; use a Content-Length upload")
-                length = int(self.headers.get("Content-Length", "0"))
-                if length < 1 or length > MAX_ARCHIVE_BYTES:
-                    raise OmniVoidError(f"ZIP upload must be between 1 and {MAX_ARCHIVE_BYTES} bytes")
-                app_name = self.headers.get("X-App-Name", "absorbed-application")
-                result = engine.absorb_stream(StreamReader(self.rfile, length), length, app_name)
-                self.send_body(201, result)
-                return
-            if route == "/api/alias":
-                payload = self.read_json()
-                result = engine.add_alias(payload.get("alias", ""), payload.get("app_id", ""),
-                                          payload.get("capability", ""))
-                self.send_body(200, result)
-                return
-            if route == "/api/trust":
-                payload = self.read_json()
-                result = engine.trust_app(payload.get("app_id", ""), payload.get("sha256", ""))
-                self.send_body(200, result)
-                return
-            if route == "/api/call":
-                payload = self.read_json()
-                result = engine.call_alias(payload.get("alias", ""), payload.get("args", []),
-                                           payload.get("timeout", 60))
-                self.send_body(200, result)
-                return
-            self.send_body(404, {"error": "Not found"})
+            with engine.lock:
+                if route == "/api/absorb":
+                    if self.headers.get("Transfer-Encoding"):
+                        raise OmniVoidError("Chunked transfer encoding is not accepted; use a Content-Length upload")
+                    length = int(self.headers.get("Content-Length", "0"))
+                    if length < 1 or length > MAX_ARCHIVE_BYTES:
+                        raise OmniVoidError(f"ZIP upload must be between 1 and {MAX_ARCHIVE_BYTES} bytes")
+                    app_name = self.headers.get("X-App-Name", "absorbed-application")
+                    result = engine.absorb_stream(StreamReader(self.rfile, length), length, app_name)
+                    self.send_body(201, result)
+                    return
+                if route == "/api/alias":
+                    payload = self.read_json()
+                    result = engine.add_alias(payload.get("alias", ""), payload.get("app_id", ""),
+                                              payload.get("capability", ""))
+                    self.send_body(200, result)
+                    return
+                if route == "/api/trust":
+                    payload = self.read_json()
+                    result = engine.trust_app(payload.get("app_id", ""), payload.get("sha256", ""))
+                    self.send_body(200, result)
+                    return
+                if route == "/api/call":
+                    payload = self.read_json()
+                    result = engine.call_alias(payload.get("alias", ""), payload.get("args", []),
+                                               payload.get("timeout", 60))
+                    self.send_body(200, result)
+                    return
+                self.send_body(404, {"error": "Not found"})
         except ValueError as error:
             self.send_body(400, {"error": str(error)[:500]})
         except OSError as error:
@@ -136,6 +139,7 @@ def main(argv=None):
     server = ThreadingHTTPServer(("127.0.0.1", args.port), OmniVoidHandler)
     server.root = root
     server.token = token
+    server.engine = OmniVoid(root)
     print(f"OMNIVOID ABSORB VOID http://127.0.0.1:{args.port}")
     print(f"Local token file: {token_path}")
     print("Loopback only. Imported applications are never executed during absorption.")
