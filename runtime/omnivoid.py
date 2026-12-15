@@ -42,6 +42,10 @@ LANGUAGES = {
     ".hs": "Haskell", ".scala": "Scala", ".clj": "Clojure", ".r": "R",
     ".jl": "Julia", ".wasm": "WebAssembly", ".html": "HTML",
 }
+BINARY_SUFFIXES = {
+    ".exe", ".dll", ".so", ".dylib", ".bin", ".wasm", ".a", ".lib",
+    ".o", ".obj", ".class", ".jar", ".apk", ".dmg", ".msi",
+}
 NON_FUNCTIONAL_SUFFIXES = {
     ".css", ".scss", ".sass", ".less", ".map", ".lock", ".svg", ".png",
     ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff", ".woff2", ".ttf",
@@ -305,9 +309,10 @@ class OmniVoid:
                         language = LANGUAGES.get(suffix)
                         if language:
                             languages[language] = languages.get(language, 0) + 1
-                        functional = suffix not in NON_FUNCTIONAL_SUFFIXES
+                        kind = "source" if language else "binary" if suffix in BINARY_SUFFIXES else "asset" if suffix in NON_FUNCTIONAL_SUFFIXES else "other"
+                        functional = kind == "source"
                         files.append({"path": relative.as_posix(), "sha256": object_hash,
-                                      "bytes": byte_count, "language": language,
+                                      "bytes": byte_count, "language": language, "kind": kind,
                                       "functional_index": functional})
                     archive_object = self.objects_dir / archive_digest[:2] / archive_digest
                     archive_object.parent.mkdir(parents=True, exist_ok=True)
