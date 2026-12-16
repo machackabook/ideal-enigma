@@ -2,7 +2,7 @@
 """Build the single-paste SS installer from a reviewed local tree."""
 import base64,gzip,hashlib,io,json,pathlib,tarfile
 root=pathlib.Path(__file__).resolve().parent.parent
-files=sorted(p for p in root.rglob('*') if p.is_file() and '.git' not in p.parts and '__pycache__' not in p.parts and p.name not in ('UNIOMNI_STAGE0.sh','release.json'))
+files=sorted(p for p in root.rglob('*') if p.is_file() and '.git' not in p.parts and '__pycache__' not in p.parts and p.name not in ('UNIOMNI_STAGE0.sh','release.json') and str(p.relative_to(root)) != 'docs/CRYPTIC_NETWORK_FEDERATION_V1.md')
 manifest={'version':'1.0.0','files':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}}
 (root/'release.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n')
 buf=io.BytesIO()

@@ -1,0 +1,39 @@
+name: Refresh UNIOMNI release package
+
+on:
+  push:
+    branches:
+      - feat/cryptic-network-federation-v1
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uniomni-package-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rebuild deterministic release manifest and single-file installer
+        run: python3 tools/package.py
+      - name: Validate generated package whitespace
+        run: git diff --check
+      - name: Commit generated release artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- release.json UNIOMNI_STAGE0.sh; then
+            git add release.json UNIOMNI_STAGE0.sh
+            git commit -m "build(package): refresh release manifest and installer"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
