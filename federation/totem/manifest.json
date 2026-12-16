@@ -1,0 +1,48 @@
+{
+  "protocol": "NDTF",
+  "protocol_version": "1.0.0",
+  "status": "reference_specification",
+  "project_id": "github.com/machackabook/ideal-enigma",
+  "federation_id": "NDTF:machackabook/ideal-enigma",
+  "doctrine": "THE PAST IS PRESERVED. ONE HISTORY. MANY POSSIBILITIES. ONE ANIMA.",
+  "roles": {
+    "GAIA": "unified architecture",
+    "NEXUS": "federation coordination",
+    "ADAM": "independent verification",
+    "ANIMA": "historical continuity"
+  },
+  "totem_planes": [
+    "ANCHOR",
+    "BEHAVIOR",
+    "MEMORY",
+    "RECURSION",
+    "PROOF",
+    "SENTINEL"
+  ],
+  "defaults": {
+    "visitor_access": "anonymous_read_only",
+    "participation": "explicit_opt_in",
+    "identity_source": "self_declared_public_key_binding",
+    "private_keys_in_repository": false,
+    "raw_personal_data_in_receipts": false
+  },
+  "receipt": {
+    "hash": "SHA-256",
+    "canonicalization": "UTF-8 JSON; sorted keys; compact separators",
+    "signature": "detached; deployment-selected public-key algorithm"
+  },
+  "verification_gates": [
+    "OBSERVE",
+    "PROPOSE",
+    "VALIDATE",
+    "PROMOTE"
+  ],
+  "trust_requirements": {
+    "hash_chain_is_authentication": false,
+    "signature_verifier_required_for_authenticated_status": true,
+    "independent_witness_required_for_witnessed_status": true,
+    "consent_check_required_for_participation": true
+  },
+  "implementation": "reference.py",
+  "specification": "SPECIFICATION.md"
+}
