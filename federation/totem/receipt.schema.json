@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/machackabook/ideal-enigma/blob/main/federation/totem/receipt.schema.json",
+  "title": "NDTF continuity receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "protocol_version",
+    "project_id",
+    "sequence",
+    "previous_hash",
+    "timestamp",
+    "actor_id",
+    "key_id",
+    "event_type",
+    "participation_scope",
+    "consent_grant_id",
+    "payload_digest",
+    "receipt_hash"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "NDTF"
+    },
+    "protocol_version": {
+      "type": "string",
+      "pattern": "^1\\."
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "previous_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "participation_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "consent_grant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "receipt_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
