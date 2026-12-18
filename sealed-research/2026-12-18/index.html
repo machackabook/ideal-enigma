@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS Sealed Research — Inspection Card</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#101014;color:#f2f2f4}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{width:min(100%,620px);aspect-ratio:1/1;box-sizing:border-box;border:1px solid #41414b;border-radius:24px;padding:clamp(20px,5vw,38px);background:linear-gradient(145deg,#202027,#141419);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 70px #0008}
+.kicker{letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;color:#b9b9c6}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.05;margin:.8rem 0}
+.status{display:inline-flex;align-self:flex-start;border:1px solid #3b8c68;border-radius:999px;padding:7px 12px;color:#a8f0ca;font-size:.82rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.item{border-top:1px solid #3b3b45;padding-top:10px;min-width:0}
+.label{color:#aaaab7;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+.value{font-size:.95rem;margin-top:5px;overflow-wrap:anywhere}
+.hash{font: .68rem ui-monospace,monospace;color:#d2d2df;overflow-wrap:anywhere}
+footer{font-size:.78rem;color:#b7b7c2;line-height:1.5}
+a{color:#9bd8ff}
+.warn{color:#ffcf85}
+@media(max-width:430px){.card{aspect-ratio:auto;min-height:650px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="card" aria-label="NEXUS sealed research inspection card">
+<section>
+<div class="kicker">NEXUS · Continuity Inspection</div>
+<h1>Sealed Research<br>Integrity Record</h1>
+<div class="status">✓ Integrity checks passed</div>
+</section>
+<section class="grid">
+<div class="item"><div class="label">Payload</div><div class="value">Library research capture · 18 Dec 2026</div></div>
+<div class="item"><div class="label">Protection</div><div class="value">Windows DPAPI · Current User</div></div>
+<div class="item"><div class="label">Source SHA-256</div><div class="hash">b08d87134210befabd5fb80b370423d26de1b912727834fe8a2df83784a8a7d1</div></div>
+<div class="item"><div class="label">Encrypted archive SHA-256</div><div class="hash">c163077aa85f9c5321e449f784764d84aa0a938615295602e0dcb0370f0f3b40</div></div>
+<div class="item"><div class="label">Chain event SHA-256</div><div class="hash">ec2abd8a7bf7f35f9300c120a313ff0bcca22cea67217550bf0980cc757a3c3d</div></div>
+<div class="item"><div class="label">Independent check</div><div class="value">Wolfram SHA-256 · PASS</div></div>
+</section>
+<section>
+<div class="item"><div class="label">Biometric gate</div><div class="value warn">Not established — biometric-backed key provisioning was not verified.</div></div>
+<div class="item"><div class="label">Payload custody</div><div class="value">Encrypted archive retained on the authorized GAIASWINDOW account. Plain ZIP removed after sealing.</div></div>
+</section>
+<footer>
+<a href="./SEAL_MANIFEST.json">Inspect the public seal manifest</a><br>
+This card records integrity verification, not a digital signature, legal attestation, or proof of authorship. No payload or decryption key is published here.
+</footer>
+</main>
+</body>
+</html>
